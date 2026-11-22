@@ -96,9 +96,9 @@ public:
 
 private slots:
 	/** @brief 「重置偏航」按钮：把当前手的旋转恢复默认。 */
-	void on_PB_rotResetLockYaw_clicked();
+	void on_PB_rotResetLockYaw_clicked() const;
 	/** @brief 「撤销重置」按钮：撤销上一次重置。 */
-	void on_PB_rotResetLockYaw_undo_clicked();
+	void on_PB_rotResetLockYaw_undo_clicked() const;
 
 	/**
 	 * @brief 张开幅度滑杆拖动中回调。

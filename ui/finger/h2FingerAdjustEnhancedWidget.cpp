@@ -196,27 +196,13 @@ void h2FingerAdjustEnhancedWidget::on_PB_rotResetLockYaw_clicked()
 {
 	unsigned int sn = m_gloveSN;
 
-	if (m_bIsLeftHand)
-	{
-		H2_SDK_resetLeftHandRot_MotionVenusStandalone(sn);
-	}
-	else if (m_bIsRightHand)
-	{
-		H2_SDK_resetRightHandRot_MotionVenusStandalone(sn);
-	}
+	H2_SDK_resetHandRot_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
 }
 void h2FingerAdjustEnhancedWidget::on_PB_rotResetLockYaw_undo_clicked()
 {
 	unsigned int sn = m_gloveSN;
 
-	if (m_bIsLeftHand)
-	{
-		H2_SDK_resetLeftHandRot_undo_MotionVenusStandalone(sn);
-	}
-	else if (m_bIsRightHand)
-	{
-		H2_SDK_resetRightHandRot_undo_MotionVenusStandalone(sn);
-	}
+	H2_SDK_resetHandRot_undo_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
 }
 
 void h2FingerAdjustEnhancedWidget::onSliderFigureAngleStretchChanged(int value)
@@ -224,14 +210,8 @@ void h2FingerAdjustEnhancedWidget::onSliderFigureAngleStretchChanged(int value)
 	unsigned int sn = m_gloveSN;
 
 	float currentValue = ((float)value);
-	if (m_bIsLeftHand)
-	{
-		H2_SDK_setLeftHandEnhanceModeFingerGap_Degree(sn, currentValue,0,0);
-	}
-	else if (m_bIsRightHand)
-	{
-		H2_SDK_setRightHandEnhanceModeFingerGap_Degree(sn, currentValue, 0, 0);
-	}
+	H2_SDK_setHandEnhanceModeFingerGap_Degree(
+		sn, m_bIsLeftHand ? Side_Left : Side_Right, currentValue, 0.0f, 0.0f);
 
 	ui.LBL_figureAngleStretch->setText(QString::number(currentValue) + QObject::tr("°"));
 }
@@ -291,19 +271,10 @@ void h2FingerAdjustEnhancedWidget::onSliderThumbFigureAngleZChanged(int value)
 	thumbAngle[2] = ui.HS_thumbFigureAngleZ->value();
 
 
-	if (m_bIsLeftHand)
+	const Side handType = m_bIsLeftHand ? Side_Left : Side_Right;
+	for (int axis = 0; axis < 3; ++axis)
 	{
-		H2_SDK_setLeftHandThumbGap_Degree(m_sn, 0, (float)thumbAngle[0]);
-		H2_SDK_setLeftHandThumbGap_Degree(m_sn, 1, (float)thumbAngle[1]);
-		H2_SDK_setLeftHandThumbGap_Degree(m_sn, 2, (float)thumbAngle[2]);
-
-	}
-	else if (m_bIsRightHand)
-	{
-		H2_SDK_setRightHandThumbGap_Degree(m_sn, 0, (float)thumbAngle[0]);
-		H2_SDK_setRightHandThumbGap_Degree(m_sn, 1, (float)thumbAngle[1]);
-		H2_SDK_setRightHandThumbGap_Degree(m_sn, 2, (float)thumbAngle[2]);
-
+		H2_SDK_setHandThumbGap_Degree(m_sn, handType, axis, static_cast<float>(thumbAngle[axis]));
 	}
 }
 

@@ -334,14 +334,10 @@ void h2Widget::onH2MonitorTimer()
 	unsigned int rightHandBattery = 0;
 	unsigned int leftHandFwVer = 0;
 	unsigned int rightHandFwVer = 0;
-	H2_SDK_getStatus(sn,
-		&isLeftHandOnline,
-		&isRightHandOnline,
-		&leftHandBattery,
-		&rightHandBattery,
-		&leftHandFwVer,
-		&rightHandFwVer
-	);
+	H2_SDK_getStatus(sn, Side_Left,
+		&isLeftHandOnline, &leftHandBattery, &leftHandFwVer);
+	H2_SDK_getStatus(sn, Side_Right,
+		&isRightHandOnline, &rightHandBattery, &rightHandFwVer);
 	if (isLeftHandOnline || isRightHandOnline)
 	{
 		if (!WIG_fingerAdjustFreeMode_LH->isEnabled())
@@ -639,10 +635,9 @@ void h2Widget::updateUIFromGloveOnlineStatus(bool isLeftHandOnline, bool isRight
 			WIG_h2GestureDisplay_LH->setEnabled(true);
 
 
-		bool isLeftJsExist = false;
-		bool isRightJsExist = false;
-		H2_SDK_getJoystickExist(m_sn, isLeftJsExist, isRightJsExist);
-		if (isLeftJsExist)
+		bool isJsExist = false;
+		H2_SDK_getJoystickExist(m_sn, Side_Left, isJsExist);
+		if (isJsExist)
 		{
 			if (!m_leftJoystickVisible)
 			{
@@ -757,10 +752,9 @@ void h2Widget::updateUIFromGloveOnlineStatus(bool isLeftHandOnline, bool isRight
 			WIG_h2GestureDisplay_RH->setEnabled(true);
 		//ui.GBX_joyKey_RH->isEnabled() ? printf("") : ui.GBX_joyKey_RH->setEnabled(true);
 		//ui.GBX_joyCali_RH->isEnabled() ? printf("") : ui.GBX_joyCali_RH->setEnabled(true);
-		bool isLeftJsExist = false;
-		bool isRightJsExist = false;
-		H2_SDK_getJoystickExist(m_sn, isLeftJsExist, isRightJsExist);
-		if (isRightJsExist)
+		bool isJsExist = false;
+		H2_SDK_getJoystickExist(m_sn, Side_Right, isJsExist);
+		if (isJsExist)
 		{
 			//((h2JoystickWidget*)WIG_Joystick_RH)->getIsEnable() ? printf("") : ((h2JoystickWidget*)WIG_Joystick_RH)->setIsEnable(true);
 			//((h2JoystickWidget*)WIG_Joystick_RH)->setIsJoyStickExist(true);

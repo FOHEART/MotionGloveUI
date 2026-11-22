@@ -167,17 +167,7 @@ void h2JoystickWidget::readGloveConfigFileToUI(void)
 	{
 		int deadZone_LH = ui->HS_JSDeadZone_LH->value();
 		ui->LBL_JSDeadZone_LH->setText(QString::number(deadZone_LH) + "%");
-		if (m_bIsLeftHand)
-		{
-			H2_SDK_setJoystick_leftHand_deadzone(m_sn, deadZone_LH);
-
-		}
-		else if (m_bIsRightHand)
-		{
-			H2_SDK_setJoystick_rightHand_deadzone(m_sn, deadZone_LH);
-		}
-
-
+		H2_SDK_setJoystick_deadzone(m_sn, m_bIsLeftHand ? Side_Left : Side_Right, deadZone_LH);
 	}
 
 }
@@ -204,14 +194,10 @@ void h2JoystickWidget::onH2JoystickTimer()
 	{
 		float jsadjust_x = 0;
 		float jsadjust_y = 0;
-		if (m_bIsLeftHand)
+		const Side handType = m_bIsLeftHand ? Side_Left : Side_Right;
+		H2_SDK_getJoystick_xy(sn, handType, &jsadjust_x, &jsadjust_y);
+		if (handType == Side_Right)
 		{
-			H2_SDK_getJoystick_leftHand_xy(sn, &jsadjust_x, &jsadjust_y);
-
-		}
-		else if (m_bIsRightHand)
-		{
-			H2_SDK_getJoystick_rightHand_xy(sn, &jsadjust_x, &jsadjust_y);
 			jsadjust_x = -jsadjust_x;
 			jsadjust_y = -jsadjust_y;
 		}
@@ -268,7 +254,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 		{
 			if (m_bIsLeftHand)
 			{
-				if (H2_SDK_getJoystick_leftHand_isJoyStickKeyDown(sn))
+				if (H2_SDK_getJoystick_isJoyStickKeyDown(sn, Side_Left) != 0)
 				{
 					lj->setJoyStickDown(true);
 				}
@@ -279,7 +265,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 			}
 			else if (m_bIsRightHand)
 			{
-				if (H2_SDK_getJoystick_rightHand_isJoyStickKeyDown(sn))
+				if (H2_SDK_getJoystick_isJoyStickKeyDown(sn, Side_Right) != 0)
 				{
 					lj->setJoyStickDown(true);
 				}
@@ -291,7 +277,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 
 			if (m_bIsLeftHand)
 			{
-				if (H2_SDK_getJoystick_leftHand_isAKeyDown(sn))
+				if (H2_SDK_getJoystick_isAKeyDown(sn, Side_Left) != 0)
 				{
 					lb->setIsADown(true);
 				}
@@ -302,7 +288,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 			}
 			else if (m_bIsRightHand)
 			{
-				if (H2_SDK_getJoystick_rightHand_isAKeyDown(sn))
+				if (H2_SDK_getJoystick_isAKeyDown(sn, Side_Right) != 0)
 				{
 					lb->setIsADown(true);
 				}
@@ -314,7 +300,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 
 			if (m_bIsLeftHand)
 			{
-				if (H2_SDK_getJoystick_leftHand_isXKeyDown(sn))
+				if (H2_SDK_getJoystick_isXKeyDown(sn, Side_Left) != 0)
 				{
 					lb->setIsXDown(true);
 				}
@@ -325,7 +311,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 			}
 			else if (m_bIsRightHand)
 			{
-				if (H2_SDK_getJoystick_rightHand_isXKeyDown(sn))
+				if (H2_SDK_getJoystick_isXKeyDown(sn, Side_Right) != 0)
 				{
 					lb->setIsXDown(true);
 				}
@@ -337,7 +323,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 
 			if (m_bIsLeftHand)
 			{
-				if (H2_SDK_getJoystick_leftHand_isYKeyDown(sn))
+				if (H2_SDK_getJoystick_isYKeyDown(sn, Side_Left) != 0)
 				{
 					lb->setIsYDown(true);
 				}
@@ -348,7 +334,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 			}
 			else if (m_bIsRightHand)
 			{
-				if (H2_SDK_getJoystick_rightHand_isYKeyDown(sn))
+				if (H2_SDK_getJoystick_isYKeyDown(sn, Side_Right) != 0)
 				{
 					lb->setIsYDown(true);
 				}
@@ -361,7 +347,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 			
 			if (m_bIsLeftHand)
 			{
-				if (H2_SDK_getJoystick_leftHand_isBKeyDown(sn))
+				if (H2_SDK_getJoystick_isBKeyDown(sn, Side_Left) != 0)
 				{
 					lb->setIsBDown(true);
 				}
@@ -372,7 +358,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 			}
 			else if (m_bIsRightHand)
 			{
-				if (H2_SDK_getJoystick_rightHand_isBKeyDown(sn))
+				if (H2_SDK_getJoystick_isBKeyDown(sn, Side_Right) != 0)
 				{
 					lb->setIsBDown(true);
 				}
@@ -382,102 +368,20 @@ void h2JoystickWidget::onH2JoystickTimer()
 				}
 			}
 
-			if (m_bIsLeftHand)
-			{
-				if (H2_SDK_getJoystick_leftHand_isThumbIndexTouch(sn))
-				{
-					lc->setIsFinger2Close(true);
-				}
-				else
-				{
-					lc->setIsFinger2Close(false);
-				}
-			}
-			else if (m_bIsRightHand)
-			{
-				if (H2_SDK_getJoystick_rightHand_isThumbIndexTouch(sn))
-				{
-					lc->setIsFinger2Close(true);
-				}
-				else
-				{
-					lc->setIsFinger2Close(false);
-				}
-			}
-
-			if (m_bIsLeftHand)
-			{
-				if (H2_SDK_getJoystick_leftHand_isThumbMiddleTouch(sn))
-				{
-					lc->setIsFinger3Close(true);
-				}
-				else
-				{
-					lc->setIsFinger3Close(false);
-				}
-			}
-			else if (m_bIsRightHand)
-			{
-				if (H2_SDK_getJoystick_rightHand_isThumbMiddleTouch(sn))
-				{
-					lc->setIsFinger3Close(true);
-				}
-				else
-				{
-					lc->setIsFinger3Close(false);
-				}
-			}
-
-			if (m_bIsLeftHand)
-			{
-				if (H2_SDK_getJoystick_leftHand_isThumbRingTouch(sn))
-				{
-					lc->setIsFinger4Close(true);
-				}
-				else
-				{
-					lc->setIsFinger4Close(false);
-				}
-			}
-			else if (m_bIsRightHand)
-			{
-				if (H2_SDK_getJoystick_rightHand_isThumbRingTouch(sn))
-				{
-					lc->setIsFinger4Close(true);
-				}
-				else
-				{
-					lc->setIsFinger4Close(false);
-				}
-			}
-
-			if (m_bIsLeftHand)
-			{
-				if (H2_SDK_getJoystick_leftHand_isThumbPinkyTouch(sn))
-				{
-					lc->setIsFinger5Close(true);
-				}
-				else
-				{
-					lc->setIsFinger5Close(false);
-				}
-			}
-			else if (m_bIsRightHand)
-			{
-				if (H2_SDK_getJoystick_rightHand_isThumbPinkyTouch(sn))
-				{
-					lc->setIsFinger5Close(true);
-				}
-				else
-				{
-					lc->setIsFinger5Close(false);
-				}
-			}
+			const Side handType = m_bIsLeftHand ? Side_Left : Side_Right;
+			lc->setIsFinger2Close(
+				H2_SDK_getJoystick_isThumbTouch(sn, handType, FingerTouchStatus_Index) != 0);
+			lc->setIsFinger3Close(
+				H2_SDK_getJoystick_isThumbTouch(sn, handType, FingerTouchStatus_Middle) != 0);
+			lc->setIsFinger4Close(
+				H2_SDK_getJoystick_isThumbTouch(sn, handType, FingerTouchStatus_Ring) != 0);
+			lc->setIsFinger5Close(
+				H2_SDK_getJoystick_isThumbTouch(sn, handType, FingerTouchStatus_Pinky) != 0);
 
 			if (m_bIsLeftHand)
 			{
 				//手势模拟按键
-				if (H2_SDK_getIndexSimu_leftHand_isTrigger(sn))
+				if (H2_SDK_getIndexSimu_isTrigger(sn, Side_Left) != 0)
 				{
 					lc->setIsTrigger(true);
 				}
@@ -489,7 +393,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 			else if (m_bIsRightHand)
 			{
 				//手势模拟按键
-				if (H2_SDK_getIndexSimu_rightHand_isTrigger(sn))
+				if (H2_SDK_getIndexSimu_isTrigger(sn, Side_Right) != 0)
 				{
 					lc->setIsTrigger(true);
 				}
@@ -501,7 +405,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 
 			if (m_bIsLeftHand)
 			{
-				if (H2_SDK_getIndexSimu_leftHand_isGrab(sn))
+				if (H2_SDK_getIndexSimu_isGrab(sn, Side_Left) != 0)
 				{
 					lc->setIsGrab(true);
 				}
@@ -512,7 +416,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 			}
 			else if (m_bIsRightHand)
 			{
-				if (H2_SDK_getIndexSimu_rightHand_isGrab(sn))
+				if (H2_SDK_getIndexSimu_isGrab(sn, Side_Right) != 0)
 				{
 					lc->setIsGrab(true);
 				}
@@ -524,7 +428,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 
 			if (m_bIsLeftHand)
 			{
-				if (H2_SDK_getIndexSimu_leftHand_isPinch(sn))
+				if (H2_SDK_getIndexSimu_isPinch(sn, Side_Left) != 0)
 				{
 					lc->setIsPinch(true);
 				}
@@ -535,7 +439,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 			}
 			else if (m_bIsRightHand)
 			{
-				if (H2_SDK_getIndexSimu_rightHand_isPinch(sn))
+				if (H2_SDK_getIndexSimu_isPinch(sn, Side_Right) != 0)
 				{
 					lc->setIsPinch(true);
 				}
@@ -547,7 +451,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 
 			if (m_bIsLeftHand)
 			{
-				if (H2_SDK_getIndexSimu_leftHand_isMenu(sn))
+				if (H2_SDK_getIndexSimu_isMenu(sn, Side_Left) != 0)
 				{
 					lc->setIsMenu(true);
 				}
@@ -558,7 +462,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 			}
 			else if (m_bIsRightHand)
 			{
-				if (H2_SDK_getIndexSimu_rightHand_isMenu(sn))
+				if (H2_SDK_getIndexSimu_isMenu(sn, Side_Right) != 0)
 				{
 					lc->setIsMenu(true);
 				}
@@ -597,16 +501,7 @@ void h2JoystickWidget::onHS_JSDeadZone_LH_Changed(int value)
 {
 	int deadZone_LH = ui->HS_JSDeadZone_LH->value();
 	ui->LBL_JSDeadZone_LH->setText(QString::number(deadZone_LH) + "%");
-	if (m_bIsLeftHand)
-	{
-		H2_SDK_setJoystick_leftHand_deadzone(m_gloveSN, deadZone_LH);
-
-	}
-	else if (m_bIsRightHand)
-	{
-		H2_SDK_setJoystick_rightHand_deadzone(m_gloveSN, deadZone_LH);
-
-	}
+	H2_SDK_setJoystick_deadzone(m_gloveSN, m_bIsLeftHand ? Side_Left : Side_Right, deadZone_LH);
 }
 
 void h2JoystickWidget::onHS_JSDeadZone_LH_Released()

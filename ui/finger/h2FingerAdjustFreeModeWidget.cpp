@@ -180,56 +180,28 @@ bool h2FingerAdjustFreeModeWidget::eventFilter(QObject* obj, QEvent* ev){
 	return QWidget::eventFilter(obj, ev);
 }
 
-void h2FingerAdjustFreeModeWidget::on_PB_rotResetFingerFreeMode_clicked()
+void h2FingerAdjustFreeModeWidget::on_PB_rotResetFingerFreeMode_clicked() const
 {
 	unsigned int sn = m_gloveSN;
-	if (m_bIsLeftHand)
-	{
-		H2_SDK_resetLeftHandFingerRot_MotionVenusStandalone(sn);
-	}
-	else if (m_bIsRightHand)
-	{
-		H2_SDK_resetRightHandFingerRot_MotionVenusStandalone(sn);
-	}
+	H2_SDK_resetHandFingerRot_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
 }
 
-void h2FingerAdjustFreeModeWidget::on_PB_rotResetFingerFreeMode_undo_clicked()
+void h2FingerAdjustFreeModeWidget::on_PB_rotResetFingerFreeMode_undo_clicked() const
 {
 	unsigned int sn = m_gloveSN;
-	if (m_bIsLeftHand)
-	{
-		H2_SDK_resetLeftHandFingerRot_undo_MotionVenusStandalone(sn);
-	}
-	else if (m_bIsRightHand)
-	{
-		H2_SDK_resetRightHandFingerRot_undo_MotionVenusStandalone(sn);
-	}
+	H2_SDK_resetHandFingerRot_undo_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
 }
 
-void h2FingerAdjustFreeModeWidget::on_PB_rotResetHandFreeMode_clicked()
+void h2FingerAdjustFreeModeWidget::on_PB_rotResetHandFreeMode_clicked() const
 {
 	unsigned int sn = m_gloveSN;
-	if (m_bIsLeftHand)
-	{
-		H2_SDK_resetLeftHandRot_MotionVenusStandalone(sn);
-	}
-	else if (m_bIsRightHand)
-	{
-		H2_SDK_resetRightHandRot_MotionVenusStandalone(sn);
-	}
+	H2_SDK_resetHandRot_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
 }
 
-void h2FingerAdjustFreeModeWidget::on_PB_rotResetHandFreeMode_undo_clicked()
+void h2FingerAdjustFreeModeWidget::on_PB_rotResetHandFreeMode_undo_clicked() const
 {
 	unsigned int sn = m_gloveSN;
-	if (m_bIsLeftHand)
-	{
-		H2_SDK_resetLeftHandRot_undo_MotionVenusStandalone(sn);
-	}
-	else if (m_bIsRightHand)
-	{
-		H2_SDK_resetRightHandRot_undo_MotionVenusStandalone(sn);
-	}
+	H2_SDK_resetHandRot_undo_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
 }
 
 std::string h2FingerAdjustFreeModeWidget::GetLocalDllDirectory()
@@ -314,17 +286,10 @@ void h2FingerAdjustFreeModeWidget::onSliderThumbFigureAngleZChanged(int value)
 	thumbAngle[1] = ui.HS_thumbFigureAngleY->value();
 	thumbAngle[2] = ui.HS_thumbFigureAngleZ->value();
 
-	if (m_bIsLeftHand)
+	const Side handType = m_bIsLeftHand ? Side_Left : Side_Right;
+	for (int axis = 0; axis < 3; ++axis)
 	{
-		H2_SDK_setLeftHandThumbGap_Degree(m_sn, 0, (float)thumbAngle[0]);
-		H2_SDK_setLeftHandThumbGap_Degree(m_sn, 1, (float)thumbAngle[1]);
-		H2_SDK_setLeftHandThumbGap_Degree(m_sn, 2, (float)thumbAngle[2]);
-	}
-	else if (m_bIsRightHand)
-	{
-		H2_SDK_setRightHandThumbGap_Degree(m_sn, 0, (float)thumbAngle[0]);
-		H2_SDK_setRightHandThumbGap_Degree(m_sn, 1, (float)thumbAngle[1]);
-		H2_SDK_setRightHandThumbGap_Degree(m_sn, 2, (float)thumbAngle[2]);
+		H2_SDK_setHandThumbGap_Degree(m_sn, handType, axis, static_cast<float>(thumbAngle[axis]));
 	}
 }
 

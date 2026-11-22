@@ -180,7 +180,8 @@ void DevicePropertiesDialog::refreshStatus()
 {
   unsigned int leftOnline = 0;
   unsigned int rightOnline = 0;
-  H2_SDK_getStatus(m_sn, &leftOnline, &rightOnline, nullptr, nullptr, nullptr, nullptr);
+  H2_SDK_getStatus(m_sn, Side_Left, &leftOnline, nullptr, nullptr);
+  H2_SDK_getStatus(m_sn, Side_Right, &rightOnline, nullptr, nullptr);
 
   H2_SDK_ConnectionType leftConn = H2_SDK_CONN_UNKNOWN;
   H2_SDK_ConnectionType rightConn = H2_SDK_CONN_UNKNOWN;

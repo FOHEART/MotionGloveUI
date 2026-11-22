@@ -236,7 +236,8 @@ void h2GloveDeviceTreeContainerWidget::onScanTimerTimeout()
 			continue;
 
 		unsigned int isLeftOnline = 0, isRightOnline = 0, leftBattery = 0, rightBattery = 0;
-		int statusRet = H2_SDK_getStatus(sn, &isLeftOnline, &isRightOnline, &leftBattery, &rightBattery, nullptr, nullptr);
+		int statusRet = H2_SDK_getStatus(sn, Side_Left, &isLeftOnline, &leftBattery, nullptr);
+		H2_SDK_getStatus(sn, Side_Right, &isRightOnline, &rightBattery, nullptr);
 		if (statusRet == 0) {
 			w->setLeftOnline(isLeftOnline != 0);
 			w->setRightOnline(isRightOnline != 0);

@@ -96,13 +96,13 @@ protected:
 	bool eventFilter(QObject* obj, QEvent* ev) override;
 private slots:
 	/** @brief 「重置手指角度」按钮：把手指角度恢复默认。 */
-	void on_PB_rotResetFingerFreeMode_clicked();
+	void on_PB_rotResetFingerFreeMode_clicked() const;
 	/** @brief 「撤销手指重置」按钮：撤销上一次手指重置。 */
-	void on_PB_rotResetFingerFreeMode_undo_clicked();
+	void on_PB_rotResetFingerFreeMode_undo_clicked() const;
 	/** @brief 「重置整手旋转」按钮：把整手朝向恢复默认。 */
-	void on_PB_rotResetHandFreeMode_clicked();
+	void on_PB_rotResetHandFreeMode_clicked() const;
 	/** @brief 「撤销整手重置」按钮：撤销上一次整手重置。 */
-	void on_PB_rotResetHandFreeMode_undo_clicked();
+	void on_PB_rotResetHandFreeMode_undo_clicked() const;
 	
 	/**
 	 * @brief 拇指引子滑杆拖动中回调。

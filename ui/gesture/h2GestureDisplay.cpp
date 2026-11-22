@@ -20,6 +20,7 @@
 
 #endif
 #include "h2sdk.h"
+#include <array>
 
 h2GestureDisplay::h2GestureDisplay(QWidget* parent)
 	: QWidget(parent)
@@ -86,20 +87,13 @@ void h2GestureDisplay::onH2UpdateGestureTimer()
 
 	if (isLeftHandOnline && m_bIsLeftHand)
 	{
-		int t_leftHandGesture, t_rightHandGesture;
-		char t_leftHandGestureString[32] = { 0 };
-		char t_rightHandGestureString[32] = { 0 };
-		H2_SDK_getGesture(sn,
-			&t_leftHandGesture,
-			t_leftHandGestureString,
-			&t_rightHandGesture,
-			t_rightHandGestureString
-		);
+		std::array<char, 32> gestureString = {{0}};
+		H2_SDK_getGesture(sn, Side_Left, nullptr, gestureString.data());
 
-		std::string gestureName(t_leftHandGestureString);
-		ui.LBL_gestureString->setText(t_leftHandGestureString);
+		std::string gestureName(gestureString.data());
+		ui.LBL_gestureString->setText(gestureString.data());
 
-		if (m_gesturePixmapMap_LH.find(t_leftHandGestureString) == m_gesturePixmapMap_LH.end())
+		if (m_gesturePixmapMap_LH.find(gestureString.data()) == m_gesturePixmapMap_LH.end())
 		{
 
 		}
@@ -114,20 +108,12 @@ void h2GestureDisplay::onH2UpdateGestureTimer()
 
 	if (isRightHandOnline && m_bIsRightHand)
 	{
-		int t_leftHandGesture, t_rightHandGesture;
-		char t_leftHandGestureString[32] = { 0 };
-		char t_rightHandGestureString[32] = { 0 };
-		H2_SDK_getGesture(sn,
-			&t_leftHandGesture,
-			t_leftHandGestureString,
-			&t_rightHandGesture,
-			t_rightHandGestureString
-		);
-		std::string gestureName(t_rightHandGestureString);
-		//ui.LBL_gesture->setText(QString::number(t_rightHandGesture));
-		ui.LBL_gestureString->setText(QString::fromLocal8Bit(t_rightHandGestureString));
+		std::array<char, 32> gestureString = {{0}};
+		H2_SDK_getGesture(sn, Side_Right, nullptr, gestureString.data());
+		std::string gestureName(gestureString.data());
+		ui.LBL_gestureString->setText(QString::fromLocal8Bit(gestureString.data()));
 
-		if (m_gesturePixmapMap_RH.find(t_rightHandGestureString) == m_gesturePixmapMap_RH.end())
+		if (m_gesturePixmapMap_RH.find(gestureString.data()) == m_gesturePixmapMap_RH.end())
 		{
 
 		}
