@@ -382,9 +382,8 @@ void h2Widget::onH2MonitorTimer()
 
 	unsigned int leftHandFrameRate = 0;
 	unsigned int rightHandFrameRate = 0;
-	H2_SDK_getFrameRate(m_sn,
-		&leftHandFrameRate,
-		&rightHandFrameRate);
+	H2_SDK_getFrameRate(m_sn, Side_Left, &leftHandFrameRate);
+	H2_SDK_getFrameRate(m_sn, Side_Right, &rightHandFrameRate);
 
 	ui->LBL_leftHandFR->setText(QString::number(leftHandFrameRate) + tr(" fps / fps"));
 	ui->LBL_rightHandFR->setText(QString::number(rightHandFrameRate) + tr(" fps / fps"));

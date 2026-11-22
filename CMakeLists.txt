@@ -255,6 +255,7 @@ qt5_wrap_ui(PROJECT_UI_HEADERS ${PROJECT_UI_FILES})
 # 2. MOC: generate moc_*.cpp for every header that contains Q_OBJECT / Q_GADGET
 set(PROJECT_MOC_HEADERS
   # include/
+  "${CMAKE_CURRENT_SOURCE_DIR}/include/DevicePropertiesDialog.h"
   "${CMAKE_CURRENT_SOURCE_DIR}/include/h2Widget.h"
   "${CMAKE_CURRENT_SOURCE_DIR}/include/h2GloveDeviceTreeContainerWidget.h"
   "${CMAKE_CURRENT_SOURCE_DIR}/include/h2GloveDeviceTreeWidget.h"

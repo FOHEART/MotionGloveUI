@@ -189,15 +189,15 @@ void h2JoystickWidget::onH2JoystickTimer()
 		return;
 	}
 	unsigned int sn = m_gloveSN;
-	unsigned int isHandOnline = false;
+	bool isHandOnline = false;
 
 	if (m_bIsLeftHand)
 	{
-		isHandOnline = H2_SDK_isLeftHand_Connected(sn);
+		isHandOnline = H2_SDK_isHand_Connected(sn, Side_Left);
 	}
 	else if (m_bIsRightHand)
 	{
-		isHandOnline = H2_SDK_isRightHand_Connected(sn);
+		isHandOnline = H2_SDK_isHand_Connected(sn, Side_Right);
 	}
 	h2JoyStickPadWidget* lj = ui->WIG_jsLeftHand;
 	if (isHandOnline)
