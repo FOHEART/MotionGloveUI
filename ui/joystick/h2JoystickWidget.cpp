@@ -369,108 +369,26 @@ void h2JoystickWidget::onH2JoystickTimer()
 			}
 
 			const Side handType = m_bIsLeftHand ? Side_Left : Side_Right;
-			lc->setIsFinger2Close(
-				H2_SDK_getJoystick_isThumbTouch(sn, handType, FingerTouchStatus_Index) != 0);
-			lc->setIsFinger3Close(
-				H2_SDK_getJoystick_isThumbTouch(sn, handType, FingerTouchStatus_Middle) != 0);
-			lc->setIsFinger4Close(
-				H2_SDK_getJoystick_isThumbTouch(sn, handType, FingerTouchStatus_Ring) != 0);
-			lc->setIsFinger5Close(
-				H2_SDK_getJoystick_isThumbTouch(sn, handType, FingerTouchStatus_Pinky) != 0);
+			FingerTouchStatus touchStatus = FingerTouchStatus_None;
+			if (H2_SDK_getJoystick_isThumbTouch(sn, handType, &touchStatus) != 0)
+			{
+				touchStatus = FingerTouchStatus_None;
+			}
+			const FingerTouchStatus touchMask = touchStatus;
+			lc->setIsFinger2Close((touchMask & FingerTouchStatus_Index) != 0);
+			lc->setIsFinger3Close((touchMask & FingerTouchStatus_Middle) != 0);
+			lc->setIsFinger4Close((touchMask & FingerTouchStatus_Ring) != 0);
+			lc->setIsFinger5Close((touchMask & FingerTouchStatus_Pinky) != 0);
 
-			if (m_bIsLeftHand)
+			IndexSimuStatus indexStatus = IndexSimuStatus_None;
+			if (H2_SDK_getIndexSimu_Status(sn, handType, &indexStatus) != 0)
 			{
-				//手势模拟按键
-				if (H2_SDK_getIndexSimu_isTrigger(sn, Side_Left) != 0)
-				{
-					lc->setIsTrigger(true);
-				}
-				else
-				{
-					lc->setIsTrigger(false);
-				}
+				indexStatus = IndexSimuStatus_None;
 			}
-			else if (m_bIsRightHand)
-			{
-				//手势模拟按键
-				if (H2_SDK_getIndexSimu_isTrigger(sn, Side_Right) != 0)
-				{
-					lc->setIsTrigger(true);
-				}
-				else
-				{
-					lc->setIsTrigger(false);
-				}
-			}
-
-			if (m_bIsLeftHand)
-			{
-				if (H2_SDK_getIndexSimu_isGrab(sn, Side_Left) != 0)
-				{
-					lc->setIsGrab(true);
-				}
-				else
-				{
-					lc->setIsGrab(false);
-				}
-			}
-			else if (m_bIsRightHand)
-			{
-				if (H2_SDK_getIndexSimu_isGrab(sn, Side_Right) != 0)
-				{
-					lc->setIsGrab(true);
-				}
-				else
-				{
-					lc->setIsGrab(false);
-				}
-			}
-
-			if (m_bIsLeftHand)
-			{
-				if (H2_SDK_getIndexSimu_isPinch(sn, Side_Left) != 0)
-				{
-					lc->setIsPinch(true);
-				}
-				else
-				{
-					lc->setIsPinch(false);
-				}
-			}
-			else if (m_bIsRightHand)
-			{
-				if (H2_SDK_getIndexSimu_isPinch(sn, Side_Right) != 0)
-				{
-					lc->setIsPinch(true);
-				}
-				else
-				{
-					lc->setIsPinch(false);
-				}
-			}
-
-			if (m_bIsLeftHand)
-			{
-				if (H2_SDK_getIndexSimu_isMenu(sn, Side_Left) != 0)
-				{
-					lc->setIsMenu(true);
-				}
-				else
-				{
-					lc->setIsMenu(false);
-				}
-			}
-			else if (m_bIsRightHand)
-			{
-				if (H2_SDK_getIndexSimu_isMenu(sn, Side_Right) != 0)
-				{
-					lc->setIsMenu(true);
-				}
-				else
-				{
-					lc->setIsMenu(false);
-				}
-			}
+			lc->setIsTrigger((indexStatus & IndexSimuStatus_Trigger) != 0);
+			lc->setIsGrab((indexStatus & IndexSimuStatus_Grab) != 0);
+			lc->setIsPinch((indexStatus & IndexSimuStatus_Pinch) != 0);
+			lc->setIsMenu((indexStatus & IndexSimuStatus_Menu) != 0);
 
 		}
 		else
