@@ -14,7 +14,13 @@
 #include <QStandardItemModel>
 #include <QAbstractItemView>
 #include <QDebug>
+#include <QSignalBlocker>
 #include "CarbonUIQTreeView.h"
+
+namespace {
+/// @brief 骨骼索引在 QStandardItem 上的角色；与 populateSkeletonTree() 保持一致。
+constexpr int kSkeletonIndexRole = Qt::UserRole + 1;
+}  // namespace
 
 h2SkeletonWidget::h2SkeletonWidget(QWidget *parent)
     : QWidget(parent)
@@ -36,8 +42,6 @@ void h2SkeletonWidget::applyStylesheet()
 
 void h2SkeletonWidget::populateSkeletonTree()
 {
-    constexpr int kSkeletonIndexRole = Qt::UserRole + 1;
-
     // Create tree model and populate using KHS32_SkeletonIndex entries
     QStandardItemModel* model = new QStandardItemModel(this);
     model->setHorizontalHeaderLabels(QStringList() << tr("Skeleton"));
@@ -79,19 +83,65 @@ void h2SkeletonWidget::populateSkeletonTree()
         ui.treeView->expandAll();
 
         QObject::connect(ui.treeView, &QTreeView::clicked, this,
-            [kSkeletonIndexRole](const QModelIndex& idx)
+            [this](const QModelIndex& idx)
             {
                 bool ok = false;
-                int skIndex = idx.data(kSkeletonIndexRole).toInt(&ok);
+                const int skIndex = idx.data(kSkeletonIndexRole).toInt(&ok);
                 if (ok && skIndex >= 0 && skIndex < KHS32_Count)
                 {
                     qDebug() << "Skeleton:" << kinemHumanSkeleton32[skIndex].c_str();
+                    emit skeletonSelectionChanged(skIndex);
                 }
                 else
                 {
                     qDebug() << "Skeleton:" << idx.data(Qt::DisplayRole).toString();
                 }
             });
+    }
+}
+
+void h2SkeletonWidget::highlightSkeletonItem(int skeletonIndex)
+{
+    if (ui.treeView == nullptr)
+    {
+        return;
+    }
+
+    QAbstractItemModel* model = ui.treeView->model();
+    if (model == nullptr)
+    {
+        return;
+    }
+
+    // 递归查找两层树（手腕根 + 子骨骼）里索引匹配的项。
+    auto findIndex = [model, skeletonIndex](const QModelIndex& parent, auto&& self)
+        -> QModelIndex
+    {
+        for (int row = 0; row < model->rowCount(parent); ++row)
+        {
+            const QModelIndex child = model->index(row, 0, parent);
+            bool ok = false;
+            const int value = child.data(kSkeletonIndexRole).toInt(&ok);
+            if (ok && value == skeletonIndex)
+            {
+                return child;
+            }
+            const QModelIndex nested = self(child, self);
+            if (nested.isValid())
+            {
+                return nested;
+            }
+        }
+        return {};
+    };
+
+    const QModelIndex target = findIndex(QModelIndex(), findIndex);
+    // 屏蔽信号避免回环：这是程序设置的选中，不应再通知 3D 场景。
+    const QSignalBlocker blocker(ui.treeView);
+    ui.treeView->setCurrentIndex(target);
+    if (target.isValid())
+    {
+        ui.treeView->scrollTo(target, QAbstractItemView::PositionAtCenter);
     }
 }
 

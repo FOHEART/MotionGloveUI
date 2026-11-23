@@ -465,6 +465,13 @@ void h2Widget::initUI()
 	CarbonUIQTabWidget::applyStyle(ui->TW_main);
 	QGroupBoxCollapser::installIntoGroupBox(ui->GBX_FR, 0, true);
 
+	// 「骨骼」页下方三个分组改为设置菜单式折叠面板：左侧三角箭头，默认收起，点标题展开。
+	// 此时 retranslateUI() 已设好标题，控制器会把标题搬到带箭头的 QToolButton；
+	// 后续语言切换由控制器的事件过滤器继续同步。
+	QGroupBoxCollapser::installIntoGroupBox(ui->GB_joints, nullptr, false);
+	QGroupBoxCollapser::installIntoGroupBox(ui->GB_bones, nullptr, false);
+	QGroupBoxCollapser::installIntoGroupBox(ui->GB_boneLinks, nullptr, false);
+
 
 	WIG_fingerAdjustFreeMode_LH = new h2FingerAdjustFreeModeWidget(this);
 	WIG_fingerAdjustFreeMode_LH->setObjectName(QStringLiteral("WIG_fingerAdjustFreeMode_LH"));
@@ -503,6 +510,25 @@ void h2Widget::initUI()
 	WIG_h2SkeletonTree = new h2SkeletonWidget(this);
 	WIG_h2SkeletonTree->setObjectName(QStringLiteral("WIG_h2SkeletonTree"));
 	ui->VL_skeleton->addWidget(WIG_h2SkeletonTree);
+
+	// 树控件点选 -> h2Widget 信号 -> 主界面 -> 3D 场景呼吸高亮。
+	QObject::connect(WIG_h2SkeletonTree, &h2SkeletonWidget::skeletonSelectionChanged,
+		this, &h2Widget::skeletonSelectionChanged);
+
+	// 「骨骼」页失去焦点（切到其他页签）时取消当前选择：清树高亮并通知 3D 场景停止呼吸。
+	QObject::connect(ui->TW_main, &QTabWidget::currentChanged, this,
+		[this](int tabIndex)
+		{
+			if (tabIndex == ui->TW_main->indexOf(ui->tab_skeleton))
+			{
+				return;
+			}
+			if (WIG_h2SkeletonTree)
+			{
+				WIG_h2SkeletonTree->highlightSkeletonItem(-1);
+			}
+			emit skeletonSelectionCleared();
+		});
 
 	// 骨骼透明度滑块：默认 100%，拖动时通知主界面刷新 3D 视图
 	if (ui->SL_skeletonOpacity)
@@ -1237,6 +1263,14 @@ void h2Widget::refreshJointOpacityValueText()
 	if (!ui || !ui->SL_jointOpacity || !ui->LBL_jointOpacityValue) return;
 
 	ui->LBL_jointOpacityValue->setText(QString::number(ui->SL_jointOpacity->value()) + "%");
+}
+
+void h2Widget::highlightSkeletonItem(int skeletonIndex)
+{
+	if (WIG_h2SkeletonTree)
+	{
+		WIG_h2SkeletonTree->highlightSkeletonItem(skeletonIndex);
+	}
 }
 
 void h2Widget::onSkeletonOpacitySliderMoved(int percent)

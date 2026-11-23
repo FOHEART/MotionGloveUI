@@ -34,6 +34,26 @@ public:
 	/** @brief 析构。界面对象按值持有，自动析构。 */
 	~h2SkeletonWidget();
 
+	/**
+	 * @brief 外部（3D 场景）选中骨骼时高亮树中对应项。
+	 *
+	 * @param[in] skeletonIndex KHS32 骨骼索引；越界或 −1 时清除当前高亮。
+	 *
+	 * @details 用 QSignalBlocker 屏蔽选择变更信号，避免「3D→树→3D」的信号回环；
+	 *          同时滚动列表让被选中项可见。
+	 */
+	void highlightSkeletonItem(int skeletonIndex);
+
+signals:
+	/**
+	 * @brief 用户在树里点选了某段骨骼。
+	 *
+	 * @param[in] skeletonIndex KHS32 骨骼索引，取值 [0, KHS32_Count)。
+	 *
+	 * @note 只由用户点击触发；外部调用 highlightSkeletonItem() 不会发本信号。
+	 */
+	void skeletonSelectionChanged(int skeletonIndex);
+
 private:
 	/** @brief uic 生成的界面对象（按值持有）。 */
 	Ui::h2SkeletonWidgetClass ui;

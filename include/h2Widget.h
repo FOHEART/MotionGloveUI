@@ -27,6 +27,7 @@
 #include <QtMultimediaWidgets/QVideoWidget>
 #include "h2sdk.h"
 namespace Ui { class h2Widget; }
+class h2SkeletonWidget;
 
 /**
  * @brief 主界面控件：把设备状态、手指/摇杆/手势等子面板组装成一个完整界面。
@@ -185,7 +186,30 @@ signals:
      */
     void boneLineOpacityChanged(int percent);
 
+    /**
+     * @brief 用户在「骨骼」页树控件里选中了某段骨骼。
+     *
+     * @param[in] skeletonIndex KHS32 骨骼索引，取值 [0, KHS32_Count)。
+     *
+     * @note 主界面据此让 3D 场景中对应骨骼开始呼吸高亮。
+     */
+    void skeletonSelectionChanged(int skeletonIndex);
+
+    /**
+     * @brief 「骨骼」页失去焦点（切到其他页签）时请求清除当前骨骼高亮。
+     *
+     * @note 主界面据此让 3D 场景取消呼吸高亮；树控件自身的高亮由本控件同步清除。
+     */
+    void skeletonSelectionCleared();
+
 public slots:
+
+    /**
+     * @brief 3D 场景选中骨骼时，高亮「骨骼」页树控件里的对应项。
+     *
+     * @param[in] skeletonIndex KHS32 骨骼索引；-1 表示清除高亮。
+     */
+    void highlightSkeletonItem(int skeletonIndex);
 
     /**
      * @brief 手套采集模式改变时保存到当前套装配置。
@@ -274,7 +298,7 @@ private:
 	QObject* m_h2UnityWindowMgr = 0;
 
 	/** @brief 骨骼树面板。 */
-	QWidget* WIG_h2SkeletonTree = 0;
+	h2SkeletonWidget* WIG_h2SkeletonTree = nullptr;
 	/** @brief CSV 录制面板。 */
 	QWidget* WIG_h2CsvRecord = 0;
 

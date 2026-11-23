@@ -252,123 +252,19 @@ void h2JoystickWidget::onH2JoystickTimer()
 		//////
 		if (isHandOnline)
 		{
-			if (m_bIsLeftHand)
-			{
-				if (H2_SDK_getJoystick_isJoyStickKeyDown(sn, Side_Left) != 0)
-				{
-					lj->setJoyStickDown(true);
-				}
-				else
-				{
-					lj->setJoyStickDown(false);
-				}
-			}
-			else if (m_bIsRightHand)
-			{
-				if (H2_SDK_getJoystick_isJoyStickKeyDown(sn, Side_Right) != 0)
-				{
-					lj->setJoyStickDown(true);
-				}
-				else
-				{
-					lj->setJoyStickDown(false);
-				}
-			}
-
-			if (m_bIsLeftHand)
-			{
-				if (H2_SDK_getJoystick_isAKeyDown(sn, Side_Left) != 0)
-				{
-					lb->setIsADown(true);
-				}
-				else
-				{
-					lb->setIsADown(false);
-				}
-			}
-			else if (m_bIsRightHand)
-			{
-				if (H2_SDK_getJoystick_isAKeyDown(sn, Side_Right) != 0)
-				{
-					lb->setIsADown(true);
-				}
-				else
-				{
-					lb->setIsADown(false);
-				}
-			}
-
-			if (m_bIsLeftHand)
-			{
-				if (H2_SDK_getJoystick_isXKeyDown(sn, Side_Left) != 0)
-				{
-					lb->setIsXDown(true);
-				}
-				else
-				{
-					lb->setIsXDown(false);
-				}
-			}
-			else if (m_bIsRightHand)
-			{
-				if (H2_SDK_getJoystick_isXKeyDown(sn, Side_Right) != 0)
-				{
-					lb->setIsXDown(true);
-				}
-				else
-				{
-					lb->setIsXDown(false);
-				}
-			}
-
-			if (m_bIsLeftHand)
-			{
-				if (H2_SDK_getJoystick_isYKeyDown(sn, Side_Left) != 0)
-				{
-					lb->setIsYDown(true);
-				}
-				else
-				{
-					lb->setIsYDown(false);
-				}
-			}
-			else if (m_bIsRightHand)
-			{
-				if (H2_SDK_getJoystick_isYKeyDown(sn, Side_Right) != 0)
-				{
-					lb->setIsYDown(true);
-				}
-				else
-				{
-					lb->setIsYDown(false);
-				}
-			}
-
-			
-			if (m_bIsLeftHand)
-			{
-				if (H2_SDK_getJoystick_isBKeyDown(sn, Side_Left) != 0)
-				{
-					lb->setIsBDown(true);
-				}
-				else
-				{
-					lb->setIsBDown(false);
-				}
-			}
-			else if (m_bIsRightHand)
-			{
-				if (H2_SDK_getJoystick_isBKeyDown(sn, Side_Right) != 0)
-				{
-					lb->setIsBDown(true);
-				}
-				else
-				{
-					lb->setIsBDown(false);
-				}
-			}
-
 			const Side handType = m_bIsLeftHand ? Side_Left : Side_Right;
+			JoystickKeyStatus keyStatus = JoystickKeyStatus_None;
+			if (H2_SDK_getJoystick_KeyStatus(sn, handType, &keyStatus) != 0)
+			{
+				keyStatus = JoystickKeyStatus_None;
+			}
+			lj->setJoyStickDown((keyStatus & JoystickKeyStatus_JoyStickDown) != 0);
+			lb->setIsXDown((keyStatus & JoystickKeyStatus_X) != 0);
+			lb->setIsYDown((keyStatus & JoystickKeyStatus_Y) != 0);
+			lb->setIsADown((keyStatus & JoystickKeyStatus_A) != 0);
+			lb->setIsBDown((keyStatus & JoystickKeyStatus_B) != 0);
+
+
 			FingerTouchStatus touchStatus = FingerTouchStatus_None;
 			if (H2_SDK_getJoystick_isThumbTouch(sn, handType, &touchStatus) != 0)
 			{
