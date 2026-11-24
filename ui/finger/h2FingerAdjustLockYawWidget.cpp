@@ -45,11 +45,13 @@ h2FingerAdjustLockYawWidget::h2FingerAdjustLockYawWidget(QWidget* parent)
 	setIsEnable(false);
 
 	{
-		//std::string imageDir = GetLocalDllDirectory() + "\\Resources\\Images\\libh2UI";
-		//QIcon icon(QString::fromStdString(imageDir) + "\\undo.png");
-
-		//ui.PB_rotResetLockYaw_undo->setIcon(icon);
-		ui.PB_rotResetLockYaw_undo->setText(QObject::tr("撤销"));
+		// 撤销按钮只显示圆圈式撤销符号（↺ U+21BA），不再显示文字；用途由 tooltip 说明。
+		// 固定 30×30 正方形，配合 Shape_RoundAll 的 10px 圆角呈圆角正方形。
+		QFont undoFont = ui.PB_rotResetLockYaw_undo->font();
+		undoFont.setPointSize(12);
+		ui.PB_rotResetLockYaw_undo->setFont(undoFont);
+		ui.PB_rotResetLockYaw_undo->setFixedSize(QSize(30, 30));
+		ui.PB_rotResetLockYaw_undo->setText(QString(1, QChar(0x21BA)));
 		ui.PB_rotResetLockYaw_undo->setToolTip(QObject::tr("撤销重置"));
 	}
 	//隐藏拇指x z的设置
@@ -449,7 +451,7 @@ void h2FingerAdjustLockYawWidget::retranslateUI()
 			ui.LBL_figureAngleFist_hdr->setText("Fist Finger\nAngle");
 			ui.LBL_thumbFigureAngle_hdr->setText("Thumb Angle");
 			ui.PB_rotResetLockYaw->setText("Reset Hand Back Angle");
-			ui.PB_rotResetLockYaw_undo->setText("Undo");
+			// 撤销按钮维持圆圈符号，只更新 tooltip
 			ui.PB_rotResetLockYaw_undo->setToolTip("Undo Reset");
 		} else {
 			ui.GBX_fingerAngleLockYaw->setTitle(handTitle);
@@ -457,7 +459,6 @@ void h2FingerAdjustLockYawWidget::retranslateUI()
 			ui.LBL_figureAngleFist_hdr->setText("握拳指尖\n角度");
 			ui.LBL_thumbFigureAngle_hdr->setText("拇指角度");
 			ui.PB_rotResetLockYaw->setText("重置手背角度");
-			ui.PB_rotResetLockYaw_undo->setText("撤销");
 			ui.PB_rotResetLockYaw_undo->setToolTip("撤销重置");
 		}
 	}

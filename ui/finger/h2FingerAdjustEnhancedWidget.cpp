@@ -45,12 +45,14 @@ h2FingerAdjustEnhancedWidget::h2FingerAdjustEnhancedWidget(QWidget *parent)
 	ui.GBX_fingerAngleLockYaw->setEnabled(false);
 
 	{
-		//std::string imageDir = GetLocalDllDirectory() + "\\Resources\\Images\\libh2UI";
-		//QIcon icon(QString::fromStdString(imageDir) + "\\undo.png");
-
-		//ui.PB_rotResetLockYaw_undo->setIcon(icon);
-		ui.PB_rotResetLockYaw_undo->setText(QObject::tr("撤销"));
-ui.PB_rotResetLockYaw_undo->setToolTip(QObject::tr("撤销重置"));
+		// 撤销按钮只显示圆圈式撤销符号（↺ U+21BA），不再显示文字；用途由 tooltip 说明。
+		// 固定 30×30 正方形，配合 Shape_RoundAll 的 10px 圆角呈圆角正方形。
+		QFont undoFont = ui.PB_rotResetLockYaw_undo->font();
+		undoFont.setPointSize(12);
+		ui.PB_rotResetLockYaw_undo->setFont(undoFont);
+		ui.PB_rotResetLockYaw_undo->setFixedSize(QSize(30, 30));
+		ui.PB_rotResetLockYaw_undo->setText(QString(1, QChar(0x21BA)));
+		ui.PB_rotResetLockYaw_undo->setToolTip(QObject::tr("撤销重置"));
 	}
 	//隐藏拇指x z的设置
 	ui.HS_thumbFigureAngleX->hide();

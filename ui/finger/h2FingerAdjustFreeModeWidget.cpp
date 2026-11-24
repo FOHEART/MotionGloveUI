@@ -46,15 +46,19 @@ h2FingerAdjustFreeModeWidget::h2FingerAdjustFreeModeWidget(QWidget* parent)
 	setIsEnable(false);
 
 	{
-		//std::string imageDir = GetLocalDllDirectory() + "\\Resources\\Images\\libh2UI";
-		//QIcon icon(QString::fromStdString(imageDir) + "\\undo.png");
-		//ui.PB_rotResetFingerFreeMode_undo->setIcon(icon);
-		//ui.PB_rotResetHandFreeMode_undo->setIcon(icon);
-
-		ui.PB_rotResetFingerFreeMode_undo->setText(QObject::tr("撤销"));
-ui.PB_rotResetFingerFreeMode_undo->setToolTip(QObject::tr("撤销重置"));
-		ui.PB_rotResetHandFreeMode_undo->setText(QObject::tr("撤销"));
-ui.PB_rotResetHandFreeMode_undo->setToolTip(QObject::tr("撤销重置"));
+		// 撤销按钮只显示圆圈式撤销符号（↺ U+21BA），不再显示文字；用途由 tooltip 说明。
+		// 固定 30×30 正方形，配合 Shape_RoundAll 的 10px 圆角呈圆角正方形。
+		const QSize undoButtonSize(30, 30);
+		QFont undoFont = ui.PB_rotResetFingerFreeMode_undo->font();
+		undoFont.setPointSize(12);
+		ui.PB_rotResetFingerFreeMode_undo->setFont(undoFont);
+		ui.PB_rotResetFingerFreeMode_undo->setFixedSize(undoButtonSize);
+		ui.PB_rotResetFingerFreeMode_undo->setText(QString(1, QChar(0x21BA)));
+		ui.PB_rotResetFingerFreeMode_undo->setToolTip(QObject::tr("撤销重置"));
+		ui.PB_rotResetHandFreeMode_undo->setFont(undoFont);
+		ui.PB_rotResetHandFreeMode_undo->setFixedSize(undoButtonSize);
+		ui.PB_rotResetHandFreeMode_undo->setText(QString(1, QChar(0x21BA)));
+		ui.PB_rotResetHandFreeMode_undo->setToolTip(QObject::tr("撤销重置"));
 	}
 	//隐藏拇指x z的设置
 	ui.HS_thumbFigureAngleX->hide();
@@ -363,18 +367,15 @@ void h2FingerAdjustFreeModeWidget::retranslateUI()
 			ui.label->setText("Thumb Angle");
 			ui.PB_rotResetFingerFreeMode->setText("Reset Finger Angle");
 			ui.PB_rotResetHandFreeMode->setText("Reset Hand Back Angle");
-			ui.PB_rotResetFingerFreeMode_undo->setText("Undo");
+			// 撤销按钮维持圆圈符号，只更新 tooltip
 			ui.PB_rotResetFingerFreeMode_undo->setToolTip("Undo Reset");
-			ui.PB_rotResetHandFreeMode_undo->setText("Undo");
 			ui.PB_rotResetHandFreeMode_undo->setToolTip("Undo Reset");
 		} else {
 			ui.GBX_fingerAngleFree->setTitle(handTitle);
 			ui.label->setText("拇指角度");
 			ui.PB_rotResetFingerFreeMode->setText("重置手指角度");
 			ui.PB_rotResetHandFreeMode->setText("重置手背角度");
-			ui.PB_rotResetFingerFreeMode_undo->setText("撤销");
 			ui.PB_rotResetFingerFreeMode_undo->setToolTip("撤销重置");
-			ui.PB_rotResetHandFreeMode_undo->setText("撤销");
 			ui.PB_rotResetHandFreeMode_undo->setToolTip("撤销重置");
 		}
 	}
