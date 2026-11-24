@@ -82,8 +82,12 @@ void h2GestureDisplay::onH2UpdateGestureTimer()
 		QString::number(0) + "," +
 		QString::number(0) + ");}";
 
-	bool isLeftHandOnline = H2_SDK_isHand_Connected(sn, Side_Left);
-	bool isRightHandOnline = H2_SDK_isHand_Connected(sn, Side_Right);
+	unsigned int leftOnline = 0;
+	unsigned int rightOnline = 0;
+	H2_SDK_getStatus(sn, Side_Left, &leftOnline, nullptr, nullptr);
+	H2_SDK_getStatus(sn, Side_Right, &rightOnline, nullptr, nullptr);
+	const bool isLeftHandOnline = (leftOnline != 0);
+	const bool isRightHandOnline = (rightOnline != 0);
 
 	if (isLeftHandOnline && m_bIsLeftHand)
 	{

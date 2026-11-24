@@ -21,7 +21,6 @@
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QVBoxLayout>
 
-#include <array>
 #include <utility>
 
 namespace {
@@ -183,27 +182,24 @@ void DevicePropertiesDialog::refreshStatus()
   H2_SDK_getStatus(m_sn, Side_Left, &leftOnline, nullptr, nullptr);
   H2_SDK_getStatus(m_sn, Side_Right, &rightOnline, nullptr, nullptr);
 
-  H2_SDK_ConnectionType leftConn = H2_SDK_CONN_UNKNOWN;
-  H2_SDK_ConnectionType rightConn = H2_SDK_CONN_UNKNOWN;
-  std::array<char, 32> leftPort = {{0}};
-  std::array<char, 32> rightPort = {{0}};
-  const auto portBufSize = static_cast<unsigned int>(leftPort.size());
-  H2_SDK_getConnectionInfo(m_sn, Side_Left, &leftConn, leftPort.data(), portBufSize);
-  H2_SDK_getConnectionInfo(m_sn, Side_Right, &rightConn, rightPort.data(), portBufSize);
+  H2_SDK_ConnectionInfo leftInfo;
+  H2_SDK_ConnectionInfo rightInfo;
+  H2_SDK_getConnectionInfo(m_sn, Side_Left, &leftInfo);
+  H2_SDK_getConnectionInfo(m_sn, Side_Right, &rightInfo);
 
   const bool chinese = m_language == QLatin1String("zh");
 
   m_leftOnlineValue->setText(onlineText(leftOnline != 0, chinese));
   m_rightOnlineValue->setText(onlineText(rightOnline != 0, chinese));
 
-  m_leftConnValue->setText(connectionText(leftConn, chinese));
-  m_rightConnValue->setText(connectionText(rightConn, chinese));
+  m_leftConnValue->setText(connectionText(leftInfo.connectionType, chinese));
+  m_rightConnValue->setText(connectionText(rightInfo.connectionType, chinese));
 
   // 无线时 dongle 串口名对左右手相同；为免歧义，仅有线时显示 COM 端口。
-  m_leftComValue->setText(leftConn == H2_SDK_CONN_WIRED
-      ? QString::fromLatin1(leftPort.data()) : QStringLiteral("-"));
-  m_rightComValue->setText(rightConn == H2_SDK_CONN_WIRED
-      ? QString::fromLatin1(rightPort.data()) : QStringLiteral("-"));
+  m_leftComValue->setText(leftInfo.connectionType == H2_SDK_CONN_WIRED
+      ? QString::fromLatin1(leftInfo.comPort) : QStringLiteral("-"));
+  m_rightComValue->setText(rightInfo.connectionType == H2_SDK_CONN_WIRED
+      ? QString::fromLatin1(rightInfo.comPort) : QStringLiteral("-"));
 }
 
 void DevicePropertiesDialog::onLanguageChanged(const QString& langCode)
