@@ -179,13 +179,13 @@ void DevicePropertiesDialog::refreshStatus()
 {
   unsigned int leftOnline = 0;
   unsigned int rightOnline = 0;
-  H2_SDK_getStatus(m_sn, Side_Left, &leftOnline, nullptr, nullptr);
-  H2_SDK_getStatus(m_sn, Side_Right, &rightOnline, nullptr, nullptr);
+  CoreSdk_getStatus(m_sn, Side_Left, &leftOnline, nullptr, nullptr);
+  CoreSdk_getStatus(m_sn, Side_Right, &rightOnline, nullptr, nullptr);
 
   H2_SDK_ConnectionInfo leftInfo;
   H2_SDK_ConnectionInfo rightInfo;
-  H2_SDK_getConnectionInfo(m_sn, Side_Left, &leftInfo);
-  H2_SDK_getConnectionInfo(m_sn, Side_Right, &rightInfo);
+  CoreSdk_getConnectionInfo(m_sn, Side_Left, &leftInfo);
+  CoreSdk_getConnectionInfo(m_sn, Side_Right, &rightInfo);
 
   const bool chinese = m_language == QLatin1String("zh");
 

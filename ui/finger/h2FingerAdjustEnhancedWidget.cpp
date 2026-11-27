@@ -120,7 +120,7 @@ void h2FingerAdjustEnhancedWidget::readGloveConfigFileToUI(void)
 {
 	h2GloveMgr newX2Suit;
 	unsigned int sn = m_gloveSN;
-	bool isFind = H2_SDK_getCurrentX2SuitBySn(sn, newX2Suit);
+	bool isFind = CoreSdk_getCurrentX2SuitBySn(sn, newX2Suit);
 	if (isFind)
 	{
 		if (m_bIsLeftHand)
@@ -198,13 +198,13 @@ void h2FingerAdjustEnhancedWidget::on_PB_rotResetLockYaw_clicked()
 {
 	unsigned int sn = m_gloveSN;
 
-	H2_SDK_resetHandRot_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
+	CoreSdk_resetHandRot_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
 }
 void h2FingerAdjustEnhancedWidget::on_PB_rotResetLockYaw_undo_clicked()
 {
 	unsigned int sn = m_gloveSN;
 
-	H2_SDK_resetHandRot_undo_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
+	CoreSdk_resetHandRot_undo_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
 }
 
 void h2FingerAdjustEnhancedWidget::onSliderFigureAngleStretchChanged(int value)
@@ -212,7 +212,7 @@ void h2FingerAdjustEnhancedWidget::onSliderFigureAngleStretchChanged(int value)
 	unsigned int sn = m_gloveSN;
 
 	float currentValue = ((float)value);
-	H2_SDK_setHandEnhanceModeFingerGap_Degree(
+	CoreSdk_setHandEnhanceModeFingerGap_Degree(
 		sn, m_bIsLeftHand ? Side_Left : Side_Right, currentValue, 0.0f, 0.0f);
 
 	ui.LBL_figureAngleStretch->setText(QString::number(currentValue) + QObject::tr("°"));
@@ -224,7 +224,7 @@ void h2FingerAdjustEnhancedWidget::onSliderFigureAngleStretchReleased()
 
 	//保存
 	h2GloveMgr newX2Suit;
-	bool isFind = H2_SDK_getCurrentX2SuitBySn(sn, newX2Suit);
+	bool isFind = CoreSdk_getCurrentX2SuitBySn(sn, newX2Suit);
 	if (isFind)
 	{
 		if (m_bIsLeftHand)
@@ -237,7 +237,7 @@ void h2FingerAdjustEnhancedWidget::onSliderFigureAngleStretchReleased()
 			newX2Suit.RightFingerEnhancedModeFistAngle =
 				ui.HS_figureAngleStretch->value();
 		}
-		H2_SDK_updateX2SuitMgrVec(sn, newX2Suit);
+		CoreSdk_updateX2SuitMgrVec(sn, newX2Suit);
 	}
 	else
 	{
@@ -276,7 +276,7 @@ void h2FingerAdjustEnhancedWidget::onSliderThumbFigureAngleZChanged(int value)
 	const Side handType = m_bIsLeftHand ? Side_Left : Side_Right;
 	for (int axis = 0; axis < 3; ++axis)
 	{
-		H2_SDK_setHandThumbGap_Degree(m_sn, handType, axis, static_cast<float>(thumbAngle[axis]));
+		CoreSdk_setHandThumbGap_Degree(m_sn, handType, axis, static_cast<float>(thumbAngle[axis]));
 	}
 }
 
@@ -285,7 +285,7 @@ void h2FingerAdjustEnhancedWidget::onSliderThumbFigureAngleZReleased()
 	unsigned int m_sn = m_gloveSN;
 	//这里写入h2glove的序列号
 	h2GloveMgr newX2Suit;
-	bool isFind = H2_SDK_getCurrentX2SuitBySn(m_sn, newX2Suit);
+	bool isFind = CoreSdk_getCurrentX2SuitBySn(m_sn, newX2Suit);
 	if (isFind)
 	{
 		if (m_bIsLeftHand)
@@ -309,7 +309,7 @@ void h2FingerAdjustEnhancedWidget::onSliderThumbFigureAngleZReleased()
 				ui.HS_thumbFigureAngleZ->value();
 		}
 
-		H2_SDK_updateX2SuitMgrVec(m_sn, newX2Suit);
+		CoreSdk_updateX2SuitMgrVec(m_sn, newX2Suit);
 	}
 	else
 	{

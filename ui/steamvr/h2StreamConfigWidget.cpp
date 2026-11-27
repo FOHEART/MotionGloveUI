@@ -96,7 +96,7 @@ h2StreamConfigWidget::~h2StreamConfigWidget() = default;
 void h2StreamConfigWidget::updateUIFromConfig(void)
 {
 	h2GloveStreamConfig cfg;
-	H2_SDK_getGloveStreamConfig(&cfg);
+	CoreSdk_getGloveStreamConfig(&cfg);
 
 	ui->GBX_sensor->setVisible(false);
 	switch (cfg.skeletonAttitude)
@@ -186,7 +186,7 @@ void h2StreamConfigWidget::updateUIFromConfig(void)
 void h2StreamConfigWidget::writeH2StreamConfig(void)
 {
 	h2GloveStreamConfig cfg;
-	H2_SDK_getGloveStreamConfig(&cfg);
+	CoreSdk_getGloveStreamConfig(&cfg);
 
 	if (ui->RB_skeletonEuler->isChecked())
 	{
@@ -246,7 +246,7 @@ void h2StreamConfigWidget::writeH2StreamConfig(void)
 		cfg.channelOrder = H2Euler_ZYX;
 	}
 
-	H2_SDK_setGloveStreamConfig(cfg);
+	CoreSdk_setGloveStreamConfig(cfg);
 }
 
 void h2StreamConfigWidget::setupLanguageChangeConnection()

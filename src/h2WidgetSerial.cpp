@@ -36,7 +36,7 @@ void h2Widget::updateUartPorts(void)
 
 	char s[256][8] = { 0 };
 	unsigned int sLen = 0;
-	H2_SDK_getSystemComPorts(&sLen, &s[0][0]);
+	CoreSdk_getSystemComPorts(&sLen, &s[0][0]);
 	printf("");
 	for (int i = 0; i < sLen; i++)
 	{
@@ -56,7 +56,7 @@ void h2Widget::on_PB_uartOpen_clicked()
 		//serial->close();
 		//ui.PB_uartOpen->setText(tr("打开串口"));
 		std::string comPortName = ui.CBX_uart->currentText().toStdString();
-		H2_SDK_closeComPort(comPortName.c_str());
+		CoreSdk_closeComPort(comPortName.c_str());
 
 		ui.PB_uartOpen->setText("打开");
 		uartOpenStatus = 0;
@@ -91,9 +91,9 @@ void h2Widget::on_PB_uartOpen_clicked()
 #endif
 		unsigned int br = std::stoi(ui.CBX_uartBaudrate->currentText().toStdString());
 		std::string comPortName = ui.CBX_uart->currentText().toStdString();
-		if (0 == H2_SDK_openComPort(comPortName.c_str(), br))
+		if (0 == CoreSdk_openComPort(comPortName.c_str(), br))
 		{
-			H2_SDK_setBindedRawComPort(m_sn, comPortName);
+			CoreSdk_setBindedRawComPort(m_sn, comPortName);
 			uartOpenStatus = 1;
 			ui.PB_uartOpen->setText("关闭");
 			ui.CBX_uart->setEnabled(false);

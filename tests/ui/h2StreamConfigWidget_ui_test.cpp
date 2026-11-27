@@ -66,7 +66,7 @@ h2StreamConfigWidgetUiTest::~h2StreamConfigWidgetUiTest() = default;
 void h2StreamConfigWidgetUiTest::initTestCase()
 {
     m_archive.initTestCase();
-    H2_SDK_getGloveStreamConfig(&m_originalConfig);
+    CoreSdk_getGloveStreamConfig(&m_originalConfig);
 }
 
 void h2StreamConfigWidgetUiTest::init()
@@ -88,7 +88,7 @@ void h2StreamConfigWidgetUiTest::cleanup()
 void h2StreamConfigWidgetUiTest::cleanupTestCase()
 {
     // 用例里会改动全局流配置，跑完还原成进入测试前的样子，避免影响后续用例类
-    H2_SDK_setGloveStreamConfig(m_originalConfig);
+    CoreSdk_setGloveStreamConfig(m_originalConfig);
     m_archive.finalize();
 }
 
@@ -130,7 +130,7 @@ void h2StreamConfigWidgetUiTest::hintLabelRemoved()
 void h2StreamConfigWidgetUiTest::skeletonFormatDefaultsTo42WithoutConfig()
 {
     h2GloveStreamConfig cfg;
-    H2_SDK_getGloveStreamConfig(&cfg);
+    CoreSdk_getGloveStreamConfig(&cfg);
     QVERIFY2(cfg.skeletonFormat == SkeletonFormat_42,
              "没有配置文件时 SDK 的默认骨骼段数不是 42");
 
@@ -215,12 +215,12 @@ void h2StreamConfigWidgetUiTest::skeletonFormatGroupHasThreeExclusiveOptions()
 void h2StreamConfigWidgetUiTest::skeletonFormatReflectsConfig()
 {
     h2GloveStreamConfig cfg;
-    H2_SDK_getGloveStreamConfig(&cfg);
+    CoreSdk_getGloveStreamConfig(&cfg);
 
     const SkeletonFormat_TypeDef target =
         (cfg.skeletonFormat == SkeletonFormat_42) ? SkeletonFormat_OpenXR : SkeletonFormat_42;
     cfg.skeletonFormat = target;
-    H2_SDK_setGloveStreamConfig(cfg);
+    CoreSdk_setGloveStreamConfig(cfg);
 
     rebuildWidget();
     QVERIFY2(m_widget != nullptr, "无法按指定配置构造 h2StreamConfigWidget");
@@ -255,7 +255,7 @@ void h2StreamConfigWidgetUiTest::skeletonFormatReflectsConfig()
  * @details 目的：设置对话框点「确定」时调用 writeH2StreamConfig()，
  *          漏掉 skeletonFormat 就会让界面选择永远落不到配置文件里。
  *          设计思路：依次点 42 / OpenXR / 32 三个选项，每次都调用写回接口，
- *          再用 H2_SDK_getGloveStreamConfig() 读回来比对枚举值——
+ *          再用 CoreSdk_getGloveStreamConfig() 读回来比对枚举值——
  *          三个方向都走一遍，避免只测到一条 if 分支。
  * @expected 读回的 skeletonFormat 与界面所选一致
  * @priority P0
@@ -283,7 +283,7 @@ void h2StreamConfigWidgetUiTest::skeletonFormatWritesBack()
         m_widget->writeH2StreamConfig();
 
         h2GloveStreamConfig written;
-        H2_SDK_getGloveStreamConfig(&written);
+        CoreSdk_getGloveStreamConfig(&written);
         QCOMPARE(static_cast<int>(written.skeletonFormat), static_cast<int>(testCase.expected));
     }
 

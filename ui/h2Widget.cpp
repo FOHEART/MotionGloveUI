@@ -149,14 +149,14 @@ void h2Widget::setSNAndAN(const unsigned int& suitNumber3E,
 	//m_liveOrReplayIndex = liveOrReplayIndex;
 	//只有第一套可以连接openglove
 	int globalIndex = 0;
-	H2_SDK_getCreateIndexGlobal(m_sn, &globalIndex);
+	CoreSdk_getCreateIndexGlobal(m_sn, &globalIndex);
 	if (globalIndex == 0)
 	{
-		//H2_SDK_setOpenGloveEnable(m_sn, true, true);
+		//CoreSdk_setOpenGloveEnable(m_sn, true, true);
 	}
 	else
 	{
-		//H2_SDK_setOpenGloveEnable(m_sn, false, false);
+		//CoreSdk_setOpenGloveEnable(m_sn, false, false);
 	}
 	 
 
@@ -288,11 +288,11 @@ void h2Widget::onGloveCaptureModeChanged(int index)
 		// 用 ensure 而不是 getCurrent：首次切换模式时配置还不存在，getCurrent 查不到就会
 		// 静默返回，用户的选择永远保存不下来。ensure 会先建一份默认配置（已带着默认模式）
 		// 再按下面的不等判断补写用户真正选中的模式。
-		if (H2_SDK_ensureX2SuitBySn(m_sn, newX2Suit) &&
+		if (CoreSdk_ensureX2SuitBySn(m_sn, newX2Suit) &&
 			m_MocapGloveMode != newX2Suit.GloveMocapMode)
 		{
 			newX2Suit.GloveMocapMode = m_MocapGloveMode;
-			H2_SDK_updateX2SuitMgrVec(m_sn, newX2Suit);
+			CoreSdk_updateX2SuitMgrVec(m_sn, newX2Suit);
 		}
 	}
 
@@ -304,17 +304,17 @@ void h2Widget::onGloveCaptureModeChanged(int index)
 		case h2GloveMode_Free:
 			((h2FingerAdjustFreeModeWidget*)WIG_fingerAdjustFreeMode_LH)->readGloveConfigFileToUI();
 			((h2FingerAdjustFreeModeWidget*)WIG_fingerAdjustFreeMode_RH)->readGloveConfigFileToUI();
-			H2_SDK_setMode(m_sn, m_MocapGloveMode);
+			CoreSdk_setMode(m_sn, m_MocapGloveMode);
 			break;
 		case h2GloveMode_YawLocked:
 			((h2FingerAdjustLockYawWidget*)WIG_fingerAdjustLockYaw_LH)->readGloveConfigFileToUI();
 			((h2FingerAdjustLockYawWidget*)WIG_fingerAdjustLockYaw_RH)->readGloveConfigFileToUI();
-			H2_SDK_setMode(m_sn, m_MocapGloveMode);
+			CoreSdk_setMode(m_sn, m_MocapGloveMode);
 			break;
 		case h2GloveMode_Enhanced:
 			((h2FingerAdjustEnhancedWidget*)WIG_fingerAdjustEnhanced_LH)->readGloveConfigFileToUI();
 			((h2FingerAdjustEnhancedWidget*)WIG_fingerAdjustEnhanced_RH)->readGloveConfigFileToUI();
-			H2_SDK_setMode(m_sn, m_MocapGloveMode);
+			CoreSdk_setMode(m_sn, m_MocapGloveMode);
 			break;
 		default:
 			break;
@@ -334,9 +334,9 @@ void h2Widget::onH2MonitorTimer()
 	unsigned int rightHandBattery = 0;
 	unsigned int leftHandFwVer = 0;
 	unsigned int rightHandFwVer = 0;
-	H2_SDK_getStatus(sn, Side_Left,
+	CoreSdk_getStatus(sn, Side_Left,
 		&isLeftHandOnline, &leftHandBattery, &leftHandFwVer);
-	H2_SDK_getStatus(sn, Side_Right,
+	CoreSdk_getStatus(sn, Side_Right,
 		&isRightHandOnline, &rightHandBattery, &rightHandFwVer);
 	if (isLeftHandOnline || isRightHandOnline)
 	{
@@ -378,8 +378,8 @@ void h2Widget::onH2MonitorTimer()
 
 	unsigned int leftHandFrameRate = 0;
 	unsigned int rightHandFrameRate = 0;
-	H2_SDK_getFrameRate(m_sn, Side_Left, &leftHandFrameRate);
-	H2_SDK_getFrameRate(m_sn, Side_Right, &rightHandFrameRate);
+	CoreSdk_getFrameRate(m_sn, Side_Left, &leftHandFrameRate);
+	CoreSdk_getFrameRate(m_sn, Side_Right, &rightHandFrameRate);
 
 	ui->LBL_leftHandFR->setText(QString::number(leftHandFrameRate) + tr(" fps / fps"));
 	ui->LBL_rightHandFR->setText(QString::number(rightHandFrameRate) + tr(" fps / fps"));
@@ -611,7 +611,7 @@ void h2Widget::readGloveConfigFileToUI(void)
 	/*加载配置文件中的配置*/
 	h2GloveMgr newX2Suit;
 	//m_x2SuitMgr = ((x2SuitMgr *)(MCAPP::Ins()->g_x2SuitMgr));
-	bool isFind = H2_SDK_getCurrentX2SuitBySn(m_sn, newX2Suit);
+	bool isFind = CoreSdk_getCurrentX2SuitBySn(m_sn, newX2Suit);
 	if (isFind)
 	{
 		/*仅双手*/
@@ -645,7 +645,7 @@ void h2Widget::readGloveConfigFileToUI(void)
 		}
 		std::string defaultIP = newX2Suit.PopoutUnityWindowIP;
 		int defaultPort = newX2Suit.PopoutUnityWindowPort;
-		H2_SDK_addRemoteAddrPort(defaultIP, defaultPort);
+		CoreSdk_addRemoteAddrPort(defaultIP, defaultPort);
 
 	}
 }
@@ -662,7 +662,7 @@ void h2Widget::updateUIFromGloveOnlineStatus(bool isLeftHandOnline, bool isRight
 
 
 		bool isJsExist = false;
-		H2_SDK_getJoystickExist(m_sn, Side_Left, isJsExist);
+		CoreSdk_getJoystickExist(m_sn, Side_Left, isJsExist);
 		if (isJsExist)
 		{
 			if (!m_leftJoystickVisible)
@@ -779,7 +779,7 @@ void h2Widget::updateUIFromGloveOnlineStatus(bool isLeftHandOnline, bool isRight
 		//ui.GBX_joyKey_RH->isEnabled() ? printf("") : ui.GBX_joyKey_RH->setEnabled(true);
 		//ui.GBX_joyCali_RH->isEnabled() ? printf("") : ui.GBX_joyCali_RH->setEnabled(true);
 		bool isJsExist = false;
-		H2_SDK_getJoystickExist(m_sn, Side_Right, isJsExist);
+		CoreSdk_getJoystickExist(m_sn, Side_Right, isJsExist);
 		if (isJsExist)
 		{
 			//((h2JoystickWidget*)WIG_Joystick_RH)->getIsEnable() ? printf("") : ((h2JoystickWidget*)WIG_Joystick_RH)->setIsEnable(true);
@@ -1382,8 +1382,8 @@ void h2Widget::loadGloveConfigToUI()
 	// 界面上什么都回填不了，后续的保存也没有落点。
 	// ensure 只返回成功与否，不告诉调用方是否新建，所以先用 getCurrent 判断存在性。
 	h2GloveMgr suit;
-	const bool existed = H2_SDK_getCurrentX2SuitBySn(m_sn, suit);
-	if (!H2_SDK_ensureX2SuitBySn(m_sn, suit))
+	const bool existed = CoreSdk_getCurrentX2SuitBySn(m_sn, suit);
+	if (!CoreSdk_ensureX2SuitBySn(m_sn, suit))
 	{
 		return;
 	}
@@ -1393,7 +1393,7 @@ void h2Widget::loadGloveConfigToUI()
 		// 新建文件的模式取的是结构体默认值（分指锁定），与界面"出厂自由模式"不一致。
 		// 首次连接时按界面当前模式落盘，避免用户什么都没做就被切到别的模式。
 		suit.GloveMocapMode = m_MocapGloveMode;
-		H2_SDK_updateX2SuitMgrVec(m_sn, suit);
+		CoreSdk_updateX2SuitMgrVec(m_sn, suit);
 	}
 
 	readGloveConfigFileToUI();
@@ -1409,13 +1409,13 @@ void h2Widget::saveGloveConfigFromUI()
 	// 先取已有配置再叠加界面值：整份覆盖会把骨骼名、Unity 窗口参数等
 	// 不由这些面板管理的字段一起重置成默认值。
 	h2GloveMgr suit;
-	if (!H2_SDK_ensureX2SuitBySn(m_sn, suit))
+	if (!CoreSdk_ensureX2SuitBySn(m_sn, suit))
 	{
 		return;
 	}
 
 	applyGloveConfigFromUI(suit);
-	H2_SDK_updateX2SuitMgrVec(m_sn, suit);
+	CoreSdk_updateX2SuitMgrVec(m_sn, suit);
 }
 
 void h2Widget::refreshBoneLineOpacityValueText(){

@@ -119,14 +119,14 @@ void h2CsvRecord::setLanguage(const QString& lang)
 
 void h2CsvRecord::syncCsvRecordDirToUi()
 {
-	const char *csvDir = H2_SDK_getCSVRecordFilesDir();
+	const char *csvDir = CoreSdk_getCSVRecordFilesDir();
 	printf("Current CSV Record Directory: %s\r\n", csvDir);
 	ui.LE_csvRecordDir->setText(QString::fromUtf8(csvDir));
 }
 
 void h2CsvRecord::syncRecordButtonsToUi()
 {
-	const bool isRecording = (H2_SDK_isCSVRecording() == 1);
+	const bool isRecording = (CoreSdk_isCSVRecording() == 1);
 	ui.PB_startRecord->setEnabled(!isRecording);
 	ui.PB_stopRecord->setEnabled(isRecording);
 	ui.PB_setCsvRecordDir->setEnabled(!isRecording);
@@ -139,14 +139,14 @@ void h2CsvRecord::onSetCsvRecordDirClicked()
 	const QString selectedDir = QFileDialog::getExistingDirectory(
 		this,
 		(m_language == "en") ? QStringLiteral("Select CSV Record Directory") : QStringLiteral("选择CSV录制目录"),
-		currentDir.isEmpty() ? QString::fromUtf8(H2_SDK_getCSVRecordFilesDir()) : currentDir);
+		currentDir.isEmpty() ? QString::fromUtf8(CoreSdk_getCSVRecordFilesDir()) : currentDir);
 
 	if (selectedDir.isEmpty())
 	{
 		return;
 	}
 
-	if (H2_SDK_setCSVRecordFilesDir(selectedDir.toUtf8().constData()) == 0)
+	if (CoreSdk_setCSVRecordFilesDir(selectedDir.toUtf8().constData()) == 0)
 	{
 		ui.LE_csvRecordDir->setText(selectedDir);
 		return;
@@ -175,14 +175,14 @@ void h2CsvRecord::onStartRecordClicked()
 		return;
 	}
 
-	if (H2_SDK_getGloveName(m_sn, actorName) != 0 || actorName[0] == 0)
+	if (CoreSdk_getGloveName(m_sn, actorName) != 0 || actorName[0] == 0)
 	{
 		printf("h2CsvRecord::onStartRecordClicked failed: cannot resolve actor name for sn=%u\r\n", m_sn);
 		return;
 	}
 
 	char fullFileName[256] = { 0 };
-	const int ret = H2_SDK_startCSVRecord(actorName, fullFileName);
+	const int ret = CoreSdk_startCSVRecord(actorName, fullFileName);
 	printf("h2CsvRecord::onStartRecordClicked, sn=%u, actorName=%s, file=%s, ret=%d\r\n", m_sn, actorName, fullFileName, ret);
 	if (ret == 0)
 	{
@@ -193,7 +193,7 @@ void h2CsvRecord::onStartRecordClicked()
 
 void h2CsvRecord::onStopRecordClicked()
 {
-	const int ret = H2_SDK_stopCSVRecord();
+	const int ret = CoreSdk_stopCSVRecord();
 	printf("h2CsvRecord::onStopRecordClicked, sn=%u, ret=%d\r\n", m_sn, ret);
 	syncRecordButtonsToUi();
 }

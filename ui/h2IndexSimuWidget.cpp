@@ -52,7 +52,7 @@ h2IndexSimuWidget::~h2IndexSimuWidget()
 
 void h2IndexSimuWidget::updateUI()
 {
-	if (H2_SDK_getSimulatorValveIndex_En(m_sn, Side_Left))
+	if (CoreSdk_getSimulatorValveIndex_En(m_sn, Side_Left))
 	{
 		ui.CBX_leftHandEn->setChecked(true);
 	}
@@ -61,7 +61,7 @@ void h2IndexSimuWidget::updateUI()
 		ui.CBX_leftHandEn->setChecked(false);
 	}
 
-	if (H2_SDK_getSimulatorValveIndex_En(m_sn, Side_Right))
+	if (CoreSdk_getSimulatorValveIndex_En(m_sn, Side_Right))
 	{
 		ui.CBX_rightHandEn->setChecked(true);
 	}
@@ -73,7 +73,7 @@ void h2IndexSimuWidget::updateUI()
 
 void h2IndexSimuWidget::onLeftHandEn(bool bCheck)
 {
-	H2_SDK_setSimulatorValveIndex_En(m_sn, Side_Left, bCheck);
+	CoreSdk_setSimulatorValveIndex_En(m_sn, Side_Left, bCheck);
 	if (bCheck)
 	{
 		ui.HS_thumb1_LH->setEnabled(false);
@@ -122,7 +122,7 @@ void h2IndexSimuWidget::onLeftHandEn(bool bCheck)
 
 void h2IndexSimuWidget::onRightHandEn(bool bCheck)
 {
-	H2_SDK_setSimulatorValveIndex_En(m_sn, Side_Right, bCheck);
+	CoreSdk_setSimulatorValveIndex_En(m_sn, Side_Right, bCheck);
 
 }
 
@@ -133,24 +133,24 @@ void h2IndexSimuWidget::onHS_thumb1_LHChanged(int val)
 
 void h2IndexSimuWidget::getUIValue_LeftHand(void)
 {
-	H2_SDK_setSimulatorValveIndex_setValue(m_sn, Side_Left, 0, static_cast<float>(ui.HS_thumb1_LH->value()) / 100);
-	H2_SDK_setSimulatorValveIndex_setValue(m_sn, Side_Left, 1, static_cast<float>(ui.HS_thumb2_LH->value()) / 100);
-	H2_SDK_setSimulatorValveIndex_setValue(m_sn, Side_Left, 2, static_cast<float>(ui.HS_thumb3_LH->value()) / 100);
+	CoreSdk_setSimulatorValveIndex_setValue(m_sn, Side_Left, 0, static_cast<float>(ui.HS_thumb1_LH->value()) / 100);
+	CoreSdk_setSimulatorValveIndex_setValue(m_sn, Side_Left, 1, static_cast<float>(ui.HS_thumb2_LH->value()) / 100);
+	CoreSdk_setSimulatorValveIndex_setValue(m_sn, Side_Left, 2, static_cast<float>(ui.HS_thumb3_LH->value()) / 100);
 
 
-	H2_SDK_setSimulatorValveIndex_setValue(m_sn, Side_Left, 3, static_cast<float>(ui.HS_index1_LH->value()) / 100);
-	H2_SDK_setSimulatorValveIndex_setValue(m_sn, Side_Left, 4, static_cast<float>(ui.HS_index2_LH->value()) / 100);
-	H2_SDK_setSimulatorValveIndex_setValue(m_sn, Side_Left, 5, static_cast<float>(ui.HS_index3_LH->value()) / 100);
+	CoreSdk_setSimulatorValveIndex_setValue(m_sn, Side_Left, 3, static_cast<float>(ui.HS_index1_LH->value()) / 100);
+	CoreSdk_setSimulatorValveIndex_setValue(m_sn, Side_Left, 4, static_cast<float>(ui.HS_index2_LH->value()) / 100);
+	CoreSdk_setSimulatorValveIndex_setValue(m_sn, Side_Left, 5, static_cast<float>(ui.HS_index3_LH->value()) / 100);
 
-	H2_SDK_setSimulatorValveIndex_setValue(m_sn, Side_Left, 6, static_cast<float>(ui.HS_middle1_LH->value()) / 100);
-	H2_SDK_setSimulatorValveIndex_setValue(m_sn, Side_Left, 7, static_cast<float>(ui.HS_middle2_LH->value()) / 100);
-	H2_SDK_setSimulatorValveIndex_setValue(m_sn, Side_Left, 8, static_cast<float>(ui.HS_middle3_LH->value()) / 100);
+	CoreSdk_setSimulatorValveIndex_setValue(m_sn, Side_Left, 6, static_cast<float>(ui.HS_middle1_LH->value()) / 100);
+	CoreSdk_setSimulatorValveIndex_setValue(m_sn, Side_Left, 7, static_cast<float>(ui.HS_middle2_LH->value()) / 100);
+	CoreSdk_setSimulatorValveIndex_setValue(m_sn, Side_Left, 8, static_cast<float>(ui.HS_middle3_LH->value()) / 100);
 
-	H2_SDK_setSimulatorValveIndex_setValue(m_sn, Side_Left, 9, static_cast<float>(ui.HS_ring1_LH->value()) / 100);
-	H2_SDK_setSimulatorValveIndex_setValue(m_sn, Side_Left, 10, static_cast<float>(ui.HS_ring2_LH->value()) / 100);
-	H2_SDK_setSimulatorValveIndex_setValue(m_sn, Side_Left, 11, static_cast<float>(ui.HS_ring3_LH->value()) / 100);
+	CoreSdk_setSimulatorValveIndex_setValue(m_sn, Side_Left, 9, static_cast<float>(ui.HS_ring1_LH->value()) / 100);
+	CoreSdk_setSimulatorValveIndex_setValue(m_sn, Side_Left, 10, static_cast<float>(ui.HS_ring2_LH->value()) / 100);
+	CoreSdk_setSimulatorValveIndex_setValue(m_sn, Side_Left, 11, static_cast<float>(ui.HS_ring3_LH->value()) / 100);
 
-	H2_SDK_setSimulatorValveIndex_setValue(m_sn, Side_Left, 12, static_cast<float>(ui.HS_pinky1_LH->value()) / 100);
-	H2_SDK_setSimulatorValveIndex_setValue(m_sn, Side_Left, 13, static_cast<float>(ui.HS_pinky2_LH->value()) / 100);
-	H2_SDK_setSimulatorValveIndex_setValue(m_sn, Side_Left, 14, static_cast<float>(ui.HS_pinky3_LH->value()) / 100);
+	CoreSdk_setSimulatorValveIndex_setValue(m_sn, Side_Left, 12, static_cast<float>(ui.HS_pinky1_LH->value()) / 100);
+	CoreSdk_setSimulatorValveIndex_setValue(m_sn, Side_Left, 13, static_cast<float>(ui.HS_pinky2_LH->value()) / 100);
+	CoreSdk_setSimulatorValveIndex_setValue(m_sn, Side_Left, 14, static_cast<float>(ui.HS_pinky3_LH->value()) / 100);
 }

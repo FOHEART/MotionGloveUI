@@ -232,7 +232,7 @@ void h2GloveConfigSnapshotUiTest::modeSwitchPersistsToSuitConfig()
     mixRadio->click();
 
     h2GloveMgr suit;
-    QVERIFY2(H2_SDK_getCurrentX2SuitBySn(sn, suit),
+    QVERIFY2(CoreSdk_getCurrentX2SuitBySn(sn, suit),
              "切换模式后配置里应当存在该序列号（首次切换要创建配置）");
     QVERIFY2(suit.GloveMocapMode == h2GloveMode_Enhanced,
              "切换到的模式没有写进套装配置");
@@ -253,7 +253,7 @@ void h2GloveConfigSnapshotUiTest::startupRestoresModeFromConfig()
     h2GloveMgr stored;
     stored.SN = sn;
     stored.GloveMocapMode = h2GloveMode_YawLocked;
-    H2_SDK_updateX2SuitMgrVec(sn, stored);
+    CoreSdk_updateX2SuitMgrVec(sn, stored);
 
     m_widget.reset(new h2Widget());
     m_widget->resize(960, 720);

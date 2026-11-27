@@ -84,15 +84,15 @@ void h2GestureDisplay::onH2UpdateGestureTimer()
 
 	unsigned int leftOnline = 0;
 	unsigned int rightOnline = 0;
-	H2_SDK_getStatus(sn, Side_Left, &leftOnline, nullptr, nullptr);
-	H2_SDK_getStatus(sn, Side_Right, &rightOnline, nullptr, nullptr);
+	CoreSdk_getStatus(sn, Side_Left, &leftOnline, nullptr, nullptr);
+	CoreSdk_getStatus(sn, Side_Right, &rightOnline, nullptr, nullptr);
 	const bool isLeftHandOnline = (leftOnline != 0);
 	const bool isRightHandOnline = (rightOnline != 0);
 
 	if (isLeftHandOnline && m_bIsLeftHand)
 	{
 		std::array<char, 32> gestureString = {{0}};
-		H2_SDK_getGesture(sn, Side_Left, nullptr, gestureString.data());
+		CoreSdk_getGesture(sn, Side_Left, nullptr, gestureString.data());
 
 		std::string gestureName(gestureString.data());
 		ui.LBL_gestureString->setText(gestureString.data());
@@ -113,7 +113,7 @@ void h2GestureDisplay::onH2UpdateGestureTimer()
 	if (isRightHandOnline && m_bIsRightHand)
 	{
 		std::array<char, 32> gestureString = {{0}};
-		H2_SDK_getGesture(sn, Side_Right, nullptr, gestureString.data());
+		CoreSdk_getGesture(sn, Side_Right, nullptr, gestureString.data());
 		std::string gestureName(gestureString.data());
 		ui.LBL_gestureString->setText(QString::fromLocal8Bit(gestureString.data()));
 

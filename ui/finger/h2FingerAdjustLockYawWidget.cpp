@@ -124,7 +124,7 @@ void h2FingerAdjustLockYawWidget::readGloveConfigFileToUI(void)
 {
 	h2GloveMgr newX2Suit;
 	unsigned int sn = m_gloveSN;
-	bool isFind = H2_SDK_getCurrentX2SuitBySn(sn, newX2Suit);
+	bool isFind = CoreSdk_getCurrentX2SuitBySn(sn, newX2Suit);
 	if (isFind)
 	{
 		if (m_bIsLeftHand)
@@ -166,13 +166,13 @@ void h2FingerAdjustLockYawWidget::on_PB_rotResetLockYaw_clicked() const
 {
 	unsigned int sn = m_gloveSN;
 
-	H2_SDK_resetHandRot_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
+	CoreSdk_resetHandRot_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
 }
 void h2FingerAdjustLockYawWidget::on_PB_rotResetLockYaw_undo_clicked() const
 {
 	unsigned int sn = m_gloveSN;
 
-	H2_SDK_resetHandRot_undo_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
+	CoreSdk_resetHandRot_undo_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
 }
 
 void h2FingerAdjustLockYawWidget::onSliderFigureAngleStretchChanged(int value)
@@ -180,7 +180,7 @@ void h2FingerAdjustLockYawWidget::onSliderFigureAngleStretchChanged(int value)
 	unsigned int sn = m_gloveSN;
 
 	float currentValue = ((float)value);
-	H2_SDK_setFinger_yawLocked_Strench_Degree(
+	CoreSdk_setFinger_yawLocked_Strench_Degree(
 		sn, m_bIsLeftHand ? Side_Left : Side_Right, currentValue);
 
 	ui.LBL_figureAngleStretch->setText(QString::number(currentValue) + QObject::tr("°"));
@@ -192,7 +192,7 @@ void h2FingerAdjustLockYawWidget::onSliderFigureAngleStretchReleased()
 
 	//保存
 	h2GloveMgr newX2Suit;
-	bool isFind = H2_SDK_getCurrentX2SuitBySn(sn, newX2Suit);
+	bool isFind = CoreSdk_getCurrentX2SuitBySn(sn, newX2Suit);
 	if (isFind)
 	{
 		if (m_bIsLeftHand)
@@ -205,7 +205,7 @@ void h2FingerAdjustLockYawWidget::onSliderFigureAngleStretchReleased()
 			newX2Suit.RightFingerAngleStretch =
 				ui.HS_figureAngleStretch->value();
 		}
-		H2_SDK_updateX2SuitMgrVec(sn, newX2Suit);
+		CoreSdk_updateX2SuitMgrVec(sn, newX2Suit);
 	}
 	else
 	{
@@ -218,7 +218,7 @@ void h2FingerAdjustLockYawWidget::onSliderFigureAngleFistChanged(int value)
 	unsigned int sn = m_gloveSN;
 
 	float currentValue = ((float)value);
-	H2_SDK_setFinger_yawLocked_Fist_Degree(
+	CoreSdk_setFinger_yawLocked_Fist_Degree(
 		sn, m_bIsLeftHand ? Side_Left : Side_Right, currentValue);
 
 	ui.LBL_figureAngleFist->setText(QString::number(currentValue) + QObject::tr("°"));
@@ -231,7 +231,7 @@ void h2FingerAdjustLockYawWidget::onSliderFigureAngleFistReleased()
 
 	//保存
 	h2GloveMgr newX2Suit;
-	bool isFind = H2_SDK_getCurrentX2SuitBySn(sn, newX2Suit);
+	bool isFind = CoreSdk_getCurrentX2SuitBySn(sn, newX2Suit);
 	if (isFind)
 	{
 		if (m_bIsLeftHand)
@@ -244,7 +244,7 @@ void h2FingerAdjustLockYawWidget::onSliderFigureAngleFistReleased()
 			newX2Suit.RightFingerAngleFist =
 				ui.HS_figureAngleFist->value();
 		}
-		H2_SDK_updateX2SuitMgrVec(sn, newX2Suit);
+		CoreSdk_updateX2SuitMgrVec(sn, newX2Suit);
 	}
 	else
 	{
@@ -283,7 +283,7 @@ void h2FingerAdjustLockYawWidget::onSliderThumbFigureAngleZChanged(int value)
 	const Side handType = m_bIsLeftHand ? Side_Left : Side_Right;
 	for (int axis = 0; axis < 3; ++axis)
 	{
-		H2_SDK_setHandThumbGap_Degree(m_sn, handType, axis, static_cast<float>(thumbAngle[axis]));
+		CoreSdk_setHandThumbGap_Degree(m_sn, handType, axis, static_cast<float>(thumbAngle[axis]));
 	}
 }
 
@@ -292,7 +292,7 @@ void h2FingerAdjustLockYawWidget::onSliderThumbFigureAngleZReleased()
 	unsigned int m_sn = m_gloveSN;
 	//这里写入h2glove的序列号
 	h2GloveMgr newX2Suit;
-	bool isFind = H2_SDK_getCurrentX2SuitBySn(m_sn, newX2Suit);
+	bool isFind = CoreSdk_getCurrentX2SuitBySn(m_sn, newX2Suit);
 	if (isFind)
 	{
 		if (m_bIsLeftHand)
@@ -316,7 +316,7 @@ void h2FingerAdjustLockYawWidget::onSliderThumbFigureAngleZReleased()
 				ui.HS_thumbFigureAngleZ->value();
 		}
 
-		H2_SDK_updateX2SuitMgrVec(m_sn, newX2Suit);
+		CoreSdk_updateX2SuitMgrVec(m_sn, newX2Suit);
 	}
 	else
 	{

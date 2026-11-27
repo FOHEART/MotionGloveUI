@@ -193,7 +193,7 @@ void h2GloveDeviceTreeContainerWidget::onScanTimerTimeout()
 {
 	// Query SDK for connected glove serial numbers
 	unsigned int snArray[64] = {0};
-	int count = H2_SDK_getGlovesSerialNumber(snArray);
+	int count = CoreSdk_getGlovesSerialNumber(snArray);
 
 	// build a set of current serials
 	std::map<unsigned int, bool> current;
@@ -210,7 +210,7 @@ void h2GloveDeviceTreeContainerWidget::onScanTimerTimeout()
 			w->setSerialNumber(sn);
 			
 			char nameBuf[32] = { 0 };
-			int getNameRet = H2_SDK_getGloveName(sn, nameBuf);
+			int getNameRet = CoreSdk_getGloveName(sn, nameBuf);
 			if (getNameRet == 0 && nameBuf[0] != '\0') {
 				std::string gloveName(nameBuf);
 				w->setDeviceName(QString::fromStdString(gloveName));
@@ -236,8 +236,8 @@ void h2GloveDeviceTreeContainerWidget::onScanTimerTimeout()
 			continue;
 
 		unsigned int isLeftOnline = 0, isRightOnline = 0, leftBattery = 0, rightBattery = 0;
-		int statusRet = H2_SDK_getStatus(sn, Side_Left, &isLeftOnline, &leftBattery, nullptr);
-		H2_SDK_getStatus(sn, Side_Right, &isRightOnline, &rightBattery, nullptr);
+		int statusRet = CoreSdk_getStatus(sn, Side_Left, &isLeftOnline, &leftBattery, nullptr);
+		CoreSdk_getStatus(sn, Side_Right, &isRightOnline, &rightBattery, nullptr);
 		if (statusRet == 0) {
 			w->setLeftOnline(isLeftOnline != 0);
 			w->setRightOnline(isRightOnline != 0);

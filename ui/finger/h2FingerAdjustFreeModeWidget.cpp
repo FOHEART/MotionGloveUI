@@ -121,7 +121,7 @@ void h2FingerAdjustFreeModeWidget::readGloveConfigFileToUI(void)
 	h2GloveMgr newX2Suit;
 	unsigned int sn = m_gloveSN;
 	//m_x2SuitMgr = ((x2SuitMgr *)(MCAPP::Ins()->g_x2SuitMgr));
-	bool isFind = H2_SDK_getCurrentX2SuitBySn(sn, newX2Suit);
+	bool isFind = CoreSdk_getCurrentX2SuitBySn(sn, newX2Suit);
 	if (isFind)
 	{
 		if (m_bIsLeftHand)
@@ -187,25 +187,25 @@ bool h2FingerAdjustFreeModeWidget::eventFilter(QObject* obj, QEvent* ev){
 void h2FingerAdjustFreeModeWidget::on_PB_rotResetFingerFreeMode_clicked() const
 {
 	unsigned int sn = m_gloveSN;
-	H2_SDK_resetHandFingerRot_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
+	CoreSdk_resetHandFingerRot_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
 }
 
 void h2FingerAdjustFreeModeWidget::on_PB_rotResetFingerFreeMode_undo_clicked() const
 {
 	unsigned int sn = m_gloveSN;
-	H2_SDK_resetHandFingerRot_undo_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
+	CoreSdk_resetHandFingerRot_undo_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
 }
 
 void h2FingerAdjustFreeModeWidget::on_PB_rotResetHandFreeMode_clicked() const
 {
 	unsigned int sn = m_gloveSN;
-	H2_SDK_resetHandRot_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
+	CoreSdk_resetHandRot_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
 }
 
 void h2FingerAdjustFreeModeWidget::on_PB_rotResetHandFreeMode_undo_clicked() const
 {
 	unsigned int sn = m_gloveSN;
-	H2_SDK_resetHandRot_undo_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
+	CoreSdk_resetHandRot_undo_MotionVenusStandalone(sn, m_bIsLeftHand ? Side_Left : Side_Right);
 }
 
 std::string h2FingerAdjustFreeModeWidget::GetLocalDllDirectory()
@@ -293,7 +293,7 @@ void h2FingerAdjustFreeModeWidget::onSliderThumbFigureAngleZChanged(int value)
 	const Side handType = m_bIsLeftHand ? Side_Left : Side_Right;
 	for (int axis = 0; axis < 3; ++axis)
 	{
-		H2_SDK_setHandThumbGap_Degree(m_sn, handType, axis, static_cast<float>(thumbAngle[axis]));
+		CoreSdk_setHandThumbGap_Degree(m_sn, handType, axis, static_cast<float>(thumbAngle[axis]));
 	}
 }
 
@@ -302,7 +302,7 @@ void h2FingerAdjustFreeModeWidget::onSliderThumbFigureAngleZReleased()
 	unsigned int m_sn = m_gloveSN;
 	//这里写入h2glove的序列号
 	h2GloveMgr newX2Suit;
-	bool isFind = H2_SDK_getCurrentX2SuitBySn(m_sn, newX2Suit);
+	bool isFind = CoreSdk_getCurrentX2SuitBySn(m_sn, newX2Suit);
 	if (isFind)
 	{
 		if (m_bIsLeftHand)
@@ -326,7 +326,7 @@ void h2FingerAdjustFreeModeWidget::onSliderThumbFigureAngleZReleased()
 				ui.HS_thumbFigureAngleZ->value();
 		}
 
-		H2_SDK_updateX2SuitMgrVec(m_sn, newX2Suit);
+		CoreSdk_updateX2SuitMgrVec(m_sn, newX2Suit);
 	}
 	else
 	{

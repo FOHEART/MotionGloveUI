@@ -122,18 +122,18 @@ void h2JoystickCali::restoreCaliValueFromConfig(void)
 	//保存
 	//h2GloveMgr newX2Suit;
 	KHHS32JoystickMessage_TypeDef newX2Suit;
-	bool isFind = H2_SDK_getJoystickBySn(m_sn, newX2Suit);
+	bool isFind = CoreSdk_getJoystickBySn(m_sn, newX2Suit);
 	if (isFind)
 	{
 
 		if (isLeftHand)
 		{
 #if 1
-			H2_SDK_setJoystick_centerCaliValue(m_sn, Side_Left,
+			CoreSdk_setJoystick_centerCaliValue(m_sn, Side_Left,
 				newX2Suit.joystick_LH.JSCenterX,
 				newX2Suit.joystick_LH.JSCenterY);
 
-			H2_SDK_setJoystick_minMaxCaliValue(m_sn, Side_Left,
+			CoreSdk_setJoystick_minMaxCaliValue(m_sn, Side_Left,
 				newX2Suit.joystick_LH.JSMinX,
 				newX2Suit.joystick_LH.JSMaxX,
 				newX2Suit.joystick_LH.JSMinY,
@@ -143,11 +143,11 @@ void h2JoystickCali::restoreCaliValueFromConfig(void)
 		if (isRightHand)
 		{
 #if 1
-			H2_SDK_setJoystick_centerCaliValue(m_sn, Side_Right,
+			CoreSdk_setJoystick_centerCaliValue(m_sn, Side_Right,
 				newX2Suit.joystick_LH.JSCenterX,
 				newX2Suit.joystick_LH.JSCenterY);
 
-			H2_SDK_setJoystick_minMaxCaliValue(m_sn, Side_Right,
+			CoreSdk_setJoystick_minMaxCaliValue(m_sn, Side_Right,
 				newX2Suit.joystick_LH.JSMinX,
 				newX2Suit.joystick_LH.JSMaxX,
 				newX2Suit.joystick_LH.JSMinY,
@@ -187,24 +187,24 @@ void h2JoystickCali::on_caliTimer_timeout()
 				showBlankImage();
 
 				int xCenterCalivalue, yCenterCaliValue = 0;
-				if (0 == H2_SDK_joystick_centerCali_Stop(m_sn, isLeftHand ? Side_Left : Side_Right))
+				if (0 == CoreSdk_joystick_centerCali_Stop(m_sn, isLeftHand ? Side_Left : Side_Right))
 				{
 					/*
 					从sdk里获取刚校准的值
 					*/
 					if (isLeftHand)
 					{
-						H2_SDK_getJoystick_centerCaliValue(m_sn, Side_Left,
+						CoreSdk_getJoystick_centerCaliValue(m_sn, Side_Left,
 							&xCenterCalivalue, &yCenterCaliValue);
 						{
 							//保存
 							KHHS32JoystickMessage_TypeDef newX2Suit;
-							bool isFind = H2_SDK_getJoystickBySn(m_sn, newX2Suit);
+							bool isFind = CoreSdk_getJoystickBySn(m_sn, newX2Suit);
 							if (isFind)
 							{
 								newX2Suit.joystick_LH.JSCenterX = xCenterCalivalue;
 								newX2Suit.joystick_LH.JSCenterY = yCenterCaliValue;
-								H2_SDK_updateJoystickVec(m_sn, newX2Suit);
+								CoreSdk_updateJoystickVec(m_sn, newX2Suit);
 							}
 							else
 							{
@@ -215,17 +215,17 @@ void h2JoystickCali::on_caliTimer_timeout()
 
 					if (isRightHand)
 					{
-						H2_SDK_getJoystick_centerCaliValue(m_sn, Side_Right,
+						CoreSdk_getJoystick_centerCaliValue(m_sn, Side_Right,
 							&xCenterCalivalue, &yCenterCaliValue);
 						{
 							//保存
 							KHHS32JoystickMessage_TypeDef newX2Suit;
-							bool isFind = H2_SDK_getJoystickBySn(m_sn, newX2Suit);
+							bool isFind = CoreSdk_getJoystickBySn(m_sn, newX2Suit);
 							if (isFind)
 							{
 								newX2Suit.joystick_RH.JSCenterX = xCenterCalivalue;
 								newX2Suit.joystick_RH.JSCenterY = yCenterCaliValue;
-								H2_SDK_updateJoystickVec(m_sn, newX2Suit);
+								CoreSdk_updateJoystickVec(m_sn, newX2Suit);
 							}
 							else
 							{
@@ -263,28 +263,28 @@ void h2JoystickCali::on_caliTimer_timeout()
 				int xMinCalivalue, xMaxCaliValue = 0;
 				int yMinCalivalue, yMaxCaliValue = 0;
 
-				if (0 == H2_SDK_joystick_rotateCali_Stop(m_sn, isLeftHand ? Side_Left : Side_Right))
+				if (0 == CoreSdk_joystick_rotateCali_Stop(m_sn, isLeftHand ? Side_Left : Side_Right))
 				{
 					/*
 					从sdk里获取刚校准的值
 					*/
 					if (isLeftHand)
 					{
-						H2_SDK_getJoystick_minMaxCaliValue(m_sn, Side_Left,
+						CoreSdk_getJoystick_minMaxCaliValue(m_sn, Side_Left,
 							&xMinCalivalue, &xMaxCaliValue,
 							&yMinCalivalue, &yMaxCaliValue);
 
 						{
 							//保存
 							KHHS32JoystickMessage_TypeDef newX2Suit;
-							bool isFind = H2_SDK_getJoystickBySn(m_sn, newX2Suit);
+							bool isFind = CoreSdk_getJoystickBySn(m_sn, newX2Suit);
 							if (isFind)
 							{
 								newX2Suit.joystick_LH.JSMinX = xMinCalivalue;
 								newX2Suit.joystick_LH.JSMaxX = xMaxCaliValue;
 								newX2Suit.joystick_LH.JSMinY = yMinCalivalue;
 								newX2Suit.joystick_LH.JSMaxY = yMaxCaliValue;
-								H2_SDK_updateJoystickVec(m_sn, newX2Suit);
+								CoreSdk_updateJoystickVec(m_sn, newX2Suit);
 							}
 							else
 							{
@@ -295,21 +295,21 @@ void h2JoystickCali::on_caliTimer_timeout()
 
 					if (isRightHand)
 					{
-						H2_SDK_getJoystick_minMaxCaliValue(m_sn, Side_Right,
+						CoreSdk_getJoystick_minMaxCaliValue(m_sn, Side_Right,
 							&xMinCalivalue, &xMaxCaliValue,
 							&yMinCalivalue, &yMaxCaliValue);
 
 						{
 							//保存
 							KHHS32JoystickMessage_TypeDef newX2Suit;
-							bool isFind = H2_SDK_getJoystickBySn(m_sn, newX2Suit);
+							bool isFind = CoreSdk_getJoystickBySn(m_sn, newX2Suit);
 							if (isFind)
 							{
 								newX2Suit.joystick_RH.JSMinX = xMinCalivalue;
 								newX2Suit.joystick_RH.JSMaxX = xMaxCaliValue;
 								newX2Suit.joystick_RH.JSMinY = yMinCalivalue;
 								newX2Suit.joystick_RH.JSMaxY = yMaxCaliValue;
-								H2_SDK_updateJoystickVec(m_sn, newX2Suit);
+								CoreSdk_updateJoystickVec(m_sn, newX2Suit);
 							}
 							else
 							{
@@ -345,7 +345,7 @@ void h2JoystickCali::on_PB_joystickCaliCenter_clicked()
 	m_js_caliFunc = JS_CaliFunction_Center;
 	m_caliTimer.start();
 
-	H2_SDK_joystick_centerCali_Start(m_sn, isLeftHand ? Side_Left : Side_Right);
+	CoreSdk_joystick_centerCali_Start(m_sn, isLeftHand ? Side_Left : Side_Right);
 
 	showCenterCaliImage();
 
@@ -365,6 +365,6 @@ void h2JoystickCali::on_PB_joystickCaliRot_clicked()
 
 	m_caliTimer.start();
 
-	H2_SDK_joystick_rotateCali_Start(m_sn, isLeftHand ? Side_Left : Side_Right);
+	CoreSdk_joystick_rotateCali_Start(m_sn, isLeftHand ? Side_Left : Side_Right);
 	showRotCaliImage();
 }

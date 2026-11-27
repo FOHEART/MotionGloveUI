@@ -66,7 +66,7 @@ void h2GestureContainer::generateUI(void)
 	float minMaxVal[32][10] = { 0 };
 
 	//左右手都一样 这里用左手的
-	H2_SDK_getGestureManager(
+	CoreSdk_getGestureManager(
 		m_gloveSN,
 		&gestureCount,
 		&gestureName[0][0],//32*32 array

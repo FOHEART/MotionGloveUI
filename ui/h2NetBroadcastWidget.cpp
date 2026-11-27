@@ -96,14 +96,14 @@ void h2NetBroadcastWidget::writeH2StreamConfig()
 	const QString broadcastAddr = h2core::joinNonEmpty(addrEntries);
 
 	h2GloveStreamConfig cfg;
-	H2_SDK_getGloveStreamConfig(&cfg);
+	CoreSdk_getGloveStreamConfig(&cfg);
 
 	// 缓冲区放不下时按整项截断，避免写出 "ip:500" 这类半截地址
 	h2core::writeAddressSpecFixed(reinterpret_cast<char*>(cfg.BroadcastAddr),
 								  static_cast<int>(sizeof(cfg.BroadcastAddr)),
 								  broadcastAddr);
 
-	H2_SDK_setGloveStreamConfig(cfg);
+	CoreSdk_setGloveStreamConfig(cfg);
 }
 
 /*
@@ -218,7 +218,7 @@ void h2NetBroadcastWidget::addIPPortRow(const QString &ip, const QString &port)
 void h2NetBroadcastWidget::loadLocalIPAddressFromConfigFile()
 {
 	h2GloveStreamConfig cfg;
-	H2_SDK_getGloveStreamConfig(&cfg);
+	CoreSdk_getGloveStreamConfig(&cfg);
 
 	//print cfg for debug
 	printf("[DEBUG]Current BroadcastAddr in config: %s\r\n",

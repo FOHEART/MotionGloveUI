@@ -143,7 +143,7 @@ void h2JoystickWidget::readGloveConfigFileToUI(void)
 	unsigned int m_sn = m_gloveSN;
 	/*加载配置文件中的配置*/
 	KHHS32JoystickMessage_TypeDef newX2Suit;
-	bool isFind = H2_SDK_getJoystickBySn(m_sn, newX2Suit);
+	bool isFind = CoreSdk_getJoystickBySn(m_sn, newX2Suit);
 	if (!isFind)
 		return;
 
@@ -167,7 +167,7 @@ void h2JoystickWidget::readGloveConfigFileToUI(void)
 	{
 		int deadZone_LH = ui->HS_JSDeadZone_LH->value();
 		ui->LBL_JSDeadZone_LH->setText(QString::number(deadZone_LH) + "%");
-		H2_SDK_setJoystick_deadzone(m_sn, m_bIsLeftHand ? Side_Left : Side_Right, deadZone_LH);
+		CoreSdk_setJoystick_deadzone(m_sn, m_bIsLeftHand ? Side_Left : Side_Right, deadZone_LH);
 	}
 
 }
@@ -183,11 +183,11 @@ void h2JoystickWidget::onH2JoystickTimer()
 
 	if (m_bIsLeftHand)
 	{
-		H2_SDK_getStatus(sn, Side_Left, &online, nullptr, nullptr);
+		CoreSdk_getStatus(sn, Side_Left, &online, nullptr, nullptr);
 	}
 	else if (m_bIsRightHand)
 	{
-		H2_SDK_getStatus(sn, Side_Right, &online, nullptr, nullptr);
+		CoreSdk_getStatus(sn, Side_Right, &online, nullptr, nullptr);
 	}
 	const bool isHandOnline = (online != 0);
 	h2JoyStickPadWidget* lj = ui->WIG_jsLeftHand;
@@ -196,7 +196,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 		float jsadjust_x = 0;
 		float jsadjust_y = 0;
 		const Side handType = m_bIsLeftHand ? Side_Left : Side_Right;
-		H2_SDK_getJoystick_xy(sn, handType, &jsadjust_x, &jsadjust_y);
+		CoreSdk_getJoystick_xy(sn, handType, &jsadjust_x, &jsadjust_y);
 		if (handType == Side_Right)
 		{
 			jsadjust_x = -jsadjust_x;
@@ -228,7 +228,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 	{
 		bool leftHandConnected = false;
 		bool rightHandConnected = false;
-		H2_SDK_getOpenGloveStatus(sn,
+		CoreSdk_getOpenGloveStatus(sn,
 			&leftHandConnected,
 			&rightHandConnected
 		);
@@ -255,7 +255,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 		{
 			const Side handType = m_bIsLeftHand ? Side_Left : Side_Right;
 			JoystickKeyStatus keyStatus = JoystickKeyStatus_None;
-			if (H2_SDK_getJoystick_KeyStatus(sn, handType, &keyStatus) != 0)
+			if (CoreSdk_getJoystick_KeyStatus(sn, handType, &keyStatus) != 0)
 			{
 				keyStatus = JoystickKeyStatus_None;
 			}
@@ -267,7 +267,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 
 
 			FingerTouchStatus touchStatus = FingerTouchStatus_None;
-			if (H2_SDK_getJoystick_isThumbTouch(sn, handType, &touchStatus) != 0)
+			if (CoreSdk_getJoystick_isThumbTouch(sn, handType, &touchStatus) != 0)
 			{
 				touchStatus = FingerTouchStatus_None;
 			}
@@ -278,7 +278,7 @@ void h2JoystickWidget::onH2JoystickTimer()
 			lc->setIsFinger5Close((touchMask & FingerTouchStatus_Pinky) != 0);
 
 			IndexSimuStatus indexStatus = IndexSimuStatus_None;
-			if (H2_SDK_getIndexSimu_Status(sn, handType, &indexStatus) != 0)
+			if (CoreSdk_getIndexSimu_Status(sn, handType, &indexStatus) != 0)
 			{
 				indexStatus = IndexSimuStatus_None;
 			}
@@ -316,14 +316,14 @@ void h2JoystickWidget::onHS_JSDeadZone_LH_Changed(int value)
 {
 	int deadZone_LH = ui->HS_JSDeadZone_LH->value();
 	ui->LBL_JSDeadZone_LH->setText(QString::number(deadZone_LH) + "%");
-	H2_SDK_setJoystick_deadzone(m_gloveSN, m_bIsLeftHand ? Side_Left : Side_Right, deadZone_LH);
+	CoreSdk_setJoystick_deadzone(m_gloveSN, m_bIsLeftHand ? Side_Left : Side_Right, deadZone_LH);
 }
 
 void h2JoystickWidget::onHS_JSDeadZone_LH_Released()
 {
 	//保存
 	KHHS32JoystickMessage_TypeDef newX2Suit;
-	bool isFind = H2_SDK_getJoystickBySn(m_gloveSN, newX2Suit);
+	bool isFind = CoreSdk_getJoystickBySn(m_gloveSN, newX2Suit);
 	if (isFind)
 	{
 		if (m_bIsLeftHand)
@@ -336,7 +336,7 @@ void h2JoystickWidget::onHS_JSDeadZone_LH_Released()
 			newX2Suit.joystick_RH.DeadZonePercent =
 				ui->HS_JSDeadZone_LH->value();
 		}
-		H2_SDK_updateJoystickVec(m_gloveSN, newX2Suit);
+		CoreSdk_updateJoystickVec(m_gloveSN, newX2Suit);
 	}
 	else
 	{
@@ -346,7 +346,7 @@ void h2JoystickWidget::onHS_JSDeadZone_LH_Released()
 
 void h2JoystickWidget::on_PB_openOpenGlove_clicked(void)
 {
-	 H2_SDK_setOpenGloveEnable(
+	 CoreSdk_setOpenGloveEnable(
 		 m_gloveSN,
 		true,true
 	);
@@ -354,7 +354,7 @@ void h2JoystickWidget::on_PB_openOpenGlove_clicked(void)
 
 void h2JoystickWidget::on_PB_closeOpenGlove_clicked(void)
 {
-	H2_SDK_setOpenGloveEnable(
+	CoreSdk_setOpenGloveEnable(
 		m_gloveSN,
 		false, false
 	);
