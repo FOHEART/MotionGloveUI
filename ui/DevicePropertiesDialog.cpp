@@ -177,10 +177,10 @@ void DevicePropertiesDialog::setupUI()
 
 void DevicePropertiesDialog::refreshStatus()
 {
-  MotionGlove_DeviceStatus leftStatus = {};
-  MotionGlove_DeviceStatus rightStatus = {};
-  CoreSdk_getStatus(m_sn, Side_Left, &leftStatus);
-  CoreSdk_getStatus(m_sn, Side_Right, &rightStatus);
+  MotionGlove_DeviceAllStatus allStatus = {};
+  CoreSdk_getDeviceStatus(m_sn, &allStatus);
+  const MotionGlove_DeviceStatus& leftStatus = allStatus.leftHand;
+  const MotionGlove_DeviceStatus& rightStatus = allStatus.rightHand;
 
   MotionGlove_ConnectionInfo leftInfo;
   MotionGlove_ConnectionInfo rightInfo;

@@ -192,18 +192,18 @@ void h2GloveDeviceTreeContainerWidget::stopDeviceScan()
 void h2GloveDeviceTreeContainerWidget::onScanTimerTimeout()
 {
 	// Query SDK for connected glove serial numbers
-	unsigned int snArray[64] = {0};
-	int count = CoreSdk_getGlovesSerialNumber(snArray);
+	MotionGlove_DeviceList devices = {};
+	CoreSdk_getDevices(&devices);
 
 	// build a set of current serials
 	std::map<unsigned int, bool> current;
-	for (int i = 0; i < count; ++i) {
-		current[snArray[i]] = true;
+	for (unsigned int i = 0; i < devices.count; ++i) {
+		current[devices.snArray[i]] = true;
 	}
 
 	// Add new devices
-	for (int i = 0; i < count; ++i) {
-		unsigned int sn = snArray[i];
+	for (unsigned int i = 0; i < devices.count; ++i) {
+		unsigned int sn = devices.snArray[i];
 		if (m_deviceMap.find(sn) == m_deviceMap.end()) {
 			// create widget for new device
 			h2GloveDeviceTreeWidget *w = new h2GloveDeviceTreeWidget(this);
@@ -235,10 +235,10 @@ void h2GloveDeviceTreeContainerWidget::onScanTimerTimeout()
 		if (!w)
 			continue;
 
-		MotionGlove_DeviceStatus leftStatus = {};
-		MotionGlove_DeviceStatus rightStatus = {};
-		int statusRet = CoreSdk_getStatus(sn, Side_Left, &leftStatus);
-		CoreSdk_getStatus(sn, Side_Right, &rightStatus);
+		MotionGlove_DeviceAllStatus allStatus = {};
+		int statusRet = CoreSdk_getDeviceStatus(sn, &allStatus);
+		const MotionGlove_DeviceStatus& leftStatus = allStatus.leftHand;
+		const MotionGlove_DeviceStatus& rightStatus = allStatus.rightHand;
 		if (statusRet == 0) {
 			w->setLeftOnline(leftStatus.isOnline != 0);
 			w->setRightOnline(rightStatus.isOnline != 0);

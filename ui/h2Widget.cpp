@@ -328,10 +328,10 @@ void h2Widget::onH2MonitorTimer()
 	如果有左右手上线就把手套设置窗口使能，应该单独写一个定时器
 	*/
 	unsigned int sn = m_sn;
-	MotionGlove_DeviceStatus leftStatus = {};
-	MotionGlove_DeviceStatus rightStatus = {};
-	CoreSdk_getStatus(sn, Side_Left, &leftStatus);
-	CoreSdk_getStatus(sn, Side_Right, &rightStatus);
+	MotionGlove_DeviceAllStatus allStatus = {};
+	CoreSdk_getDeviceStatus(sn, &allStatus);
+	const MotionGlove_DeviceStatus& leftStatus = allStatus.leftHand;
+	const MotionGlove_DeviceStatus& rightStatus = allStatus.rightHand;
 	const unsigned int isLeftHandOnline = leftStatus.isOnline;
 	const unsigned int isRightHandOnline = rightStatus.isOnline;
 	if (isLeftHandOnline || isRightHandOnline)
