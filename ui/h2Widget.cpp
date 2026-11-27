@@ -328,16 +328,12 @@ void h2Widget::onH2MonitorTimer()
 	如果有左右手上线就把手套设置窗口使能，应该单独写一个定时器
 	*/
 	unsigned int sn = m_sn;
-	unsigned int isLeftHandOnline = 0;
-	unsigned int isRightHandOnline = 0;
-	unsigned int leftHandBattery = 0;
-	unsigned int rightHandBattery = 0;
-	unsigned int leftHandFwVer = 0;
-	unsigned int rightHandFwVer = 0;
-	CoreSdk_getStatus(sn, Side_Left,
-		&isLeftHandOnline, &leftHandBattery, &leftHandFwVer);
-	CoreSdk_getStatus(sn, Side_Right,
-		&isRightHandOnline, &rightHandBattery, &rightHandFwVer);
+	MotionGlove_DeviceStatus leftStatus = {};
+	MotionGlove_DeviceStatus rightStatus = {};
+	CoreSdk_getStatus(sn, Side_Left, &leftStatus);
+	CoreSdk_getStatus(sn, Side_Right, &rightStatus);
+	const unsigned int isLeftHandOnline = leftStatus.isOnline;
+	const unsigned int isRightHandOnline = rightStatus.isOnline;
 	if (isLeftHandOnline || isRightHandOnline)
 	{
 		if (!WIG_fingerAdjustFreeMode_LH->isEnabled())
@@ -376,15 +372,8 @@ void h2Widget::onH2MonitorTimer()
 		m_gloveOnline = anyHandOnline;
 	}
 
-	unsigned int leftHandFrameRate = 0;
-	unsigned int rightHandFrameRate = 0;
-	CoreSdk_getFrameRate(m_sn, Side_Left, &leftHandFrameRate);
-	CoreSdk_getFrameRate(m_sn, Side_Right, &rightHandFrameRate);
-
-	ui->LBL_leftHandFR->setText(QString::number(leftHandFrameRate) + tr(" fps / fps"));
-	ui->LBL_rightHandFR->setText(QString::number(rightHandFrameRate) + tr(" fps / fps"));
-
-	//printf("%d %d\r\n", leftHandFrameRate, rightHandFrameRate);
+	ui->LBL_leftHandFR->setText(QString::number(leftStatus.frameRate) + tr(" fps / fps"));
+	ui->LBL_rightHandFR->setText(QString::number(rightStatus.frameRate) + tr(" fps / fps"));
 }
 
 /*

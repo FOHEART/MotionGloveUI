@@ -177,20 +177,20 @@ void DevicePropertiesDialog::setupUI()
 
 void DevicePropertiesDialog::refreshStatus()
 {
-  unsigned int leftOnline = 0;
-  unsigned int rightOnline = 0;
-  CoreSdk_getStatus(m_sn, Side_Left, &leftOnline, nullptr, nullptr);
-  CoreSdk_getStatus(m_sn, Side_Right, &rightOnline, nullptr, nullptr);
+  MotionGlove_DeviceStatus leftStatus = {};
+  MotionGlove_DeviceStatus rightStatus = {};
+  CoreSdk_getStatus(m_sn, Side_Left, &leftStatus);
+  CoreSdk_getStatus(m_sn, Side_Right, &rightStatus);
 
-  H2_SDK_ConnectionInfo leftInfo;
-  H2_SDK_ConnectionInfo rightInfo;
+  MotionGlove_ConnectionInfo leftInfo;
+  MotionGlove_ConnectionInfo rightInfo;
   CoreSdk_getConnectionInfo(m_sn, Side_Left, &leftInfo);
   CoreSdk_getConnectionInfo(m_sn, Side_Right, &rightInfo);
 
   const bool chinese = m_language == QLatin1String("zh");
 
-  m_leftOnlineValue->setText(onlineText(leftOnline != 0, chinese));
-  m_rightOnlineValue->setText(onlineText(rightOnline != 0, chinese));
+  m_leftOnlineValue->setText(onlineText(leftStatus.isOnline != 0, chinese));
+  m_rightOnlineValue->setText(onlineText(rightStatus.isOnline != 0, chinese));
 
   m_leftConnValue->setText(connectionText(leftInfo.connectionType, chinese));
   m_rightConnValue->setText(connectionText(rightInfo.connectionType, chinese));

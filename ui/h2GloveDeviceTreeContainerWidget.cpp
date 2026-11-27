@@ -235,14 +235,15 @@ void h2GloveDeviceTreeContainerWidget::onScanTimerTimeout()
 		if (!w)
 			continue;
 
-		unsigned int isLeftOnline = 0, isRightOnline = 0, leftBattery = 0, rightBattery = 0;
-		int statusRet = CoreSdk_getStatus(sn, Side_Left, &isLeftOnline, &leftBattery, nullptr);
-		CoreSdk_getStatus(sn, Side_Right, &isRightOnline, &rightBattery, nullptr);
+		MotionGlove_DeviceStatus leftStatus = {};
+		MotionGlove_DeviceStatus rightStatus = {};
+		int statusRet = CoreSdk_getStatus(sn, Side_Left, &leftStatus);
+		CoreSdk_getStatus(sn, Side_Right, &rightStatus);
 		if (statusRet == 0) {
-			w->setLeftOnline(isLeftOnline != 0);
-			w->setRightOnline(isRightOnline != 0);
-			w->setLeftBattery((int)leftBattery);
-			w->setRightBattery((int)rightBattery);
+			w->setLeftOnline(leftStatus.isOnline != 0);
+			w->setRightOnline(rightStatus.isOnline != 0);
+			w->setLeftBattery((int)leftStatus.battery);
+			w->setRightBattery((int)rightStatus.battery);
 		}
 	}
 

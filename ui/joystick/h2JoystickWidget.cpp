@@ -179,17 +179,17 @@ void h2JoystickWidget::onH2JoystickTimer()
 		return;
 	}
 	unsigned int sn = m_gloveSN;
-	unsigned int online = 0;
+	MotionGlove_DeviceStatus status = {};
 
 	if (m_bIsLeftHand)
 	{
-		CoreSdk_getStatus(sn, Side_Left, &online, nullptr, nullptr);
+		CoreSdk_getStatus(sn, Side_Left, &status);
 	}
 	else if (m_bIsRightHand)
 	{
-		CoreSdk_getStatus(sn, Side_Right, &online, nullptr, nullptr);
+		CoreSdk_getStatus(sn, Side_Right, &status);
 	}
-	const bool isHandOnline = (online != 0);
+	const bool isHandOnline = (status.isOnline != 0);
 	h2JoyStickPadWidget* lj = ui->WIG_jsLeftHand;
 	if (isHandOnline)
 	{
