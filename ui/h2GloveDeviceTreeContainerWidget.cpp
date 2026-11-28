@@ -209,15 +209,11 @@ void h2GloveDeviceTreeContainerWidget::onScanTimerTimeout()
 			h2GloveDeviceTreeWidget *w = new h2GloveDeviceTreeWidget(this);
 			w->setSerialNumber(sn);
 			
-			char nameBuf[32] = { 0 };
-			int getNameRet = CoreSdk_getGloveName(sn, nameBuf);
-			if (getNameRet == 0 && nameBuf[0] != '\0') {
-				std::string gloveName(nameBuf);
-				w->setDeviceName(QString::fromStdString(gloveName));
+			if (devices.gloveName[i][0] != '\0') {
+				w->setDeviceName(QString::fromUtf8(devices.gloveName[i]));
 			}
 			else
 			{
-			
 				w->setDeviceName(QString("Glove") + QString(" ") + QString::number(sn));
 			}
 			// set widget stylesheet: black border and 10px rounded corners

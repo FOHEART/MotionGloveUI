@@ -12,6 +12,8 @@
 #include "h2CsvRecord.h"
 #include "h2sdk.h"
 
+#include <string>
+
 #include <QDesktopServices>
 #include <QFileDialog>
 #include <QFontMetrics>
@@ -23,6 +25,27 @@
 #include "CarbonUIQPushButton.h"
 #include "CarbonUIQLineEdit.h"
 #include "core/h2TextWrap.h"
+
+namespace {
+
+std::string gloveNameForSn(unsigned int sn)
+{
+	MotionGlove_DeviceList devices = {};
+	if (CoreSdk_getDevices(&devices) != SDKReturnCode_Success)
+	{
+		return std::string();
+	}
+	for (unsigned int i = 0; i < devices.count; ++i)
+	{
+		if (devices.snArray[i] == sn)
+		{
+			return std::string(devices.gloveName[i]);
+		}
+	}
+	return std::string();
+}
+
+}  // namespace
 
 h2CsvRecord::h2CsvRecord(QWidget *parent)
 	: QWidget(parent)
@@ -168,22 +191,22 @@ void h2CsvRecord::onOpenFileDirClicked()
 
 void h2CsvRecord::onStartRecordClicked()
 {
-	char actorName[128] = {0};
 	if (m_sn == 0)
 	{
 		printf("h2CsvRecord::onStartRecordClicked failed: sn is 0\r\n");
 		return;
 	}
 
-	if (CoreSdk_getGloveName(m_sn, actorName) != 0 || actorName[0] == 0)
+	const std::string actorName = gloveNameForSn(m_sn);
+	if (actorName.empty())
 	{
 		printf("h2CsvRecord::onStartRecordClicked failed: cannot resolve actor name for sn=%u\r\n", m_sn);
 		return;
 	}
 
 	char fullFileName[256] = { 0 };
-	const int ret = CoreSdk_startCSVRecord(actorName, fullFileName);
-	printf("h2CsvRecord::onStartRecordClicked, sn=%u, actorName=%s, file=%s, ret=%d\r\n", m_sn, actorName, fullFileName, ret);
+	const int ret = CoreSdk_startCSVRecord(actorName.c_str(), fullFileName);
+	printf("h2CsvRecord::onStartRecordClicked, sn=%u, actorName=%s, file=%s, ret=%d\r\n", m_sn, actorName.c_str(), fullFileName, ret);
 	if (ret == 0)
 	{
 		ui.LBL_fileName->setText(h2core::wrapFixedWidth(QString::fromUtf8(fullFileName), 40));
