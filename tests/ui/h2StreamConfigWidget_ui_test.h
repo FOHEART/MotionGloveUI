@@ -4,8 +4,8 @@
  * @ingroup h2tests
  *
  * @details
- * 只验证对外契约：分组下三个互斥选项的存在性、初始状态来自 SDK 当前配置，
- * 以及改选后能写回 SDK 配置（SDK 内部的落盘由 SDK 自己保证）。
+ * 只验证对外契约：分组下只剩 42 段一个选项、该选项始终选中，
+ * 以及写回 SDK 时 skeletonFormat 固定为 42（SDK 内部的落盘由 SDK 自己保证）。
  *
  * fixture 约定：init() 新建并显示一个 h2StreamConfigWidget，cleanup() 销毁；
  * 用例里若需要"按特定配置构造"，先把配置写进 SDK 再重建控件。
@@ -23,7 +23,7 @@
 #include "h2StreamConfigWidget.h"
 
 /**
- * @brief 骨骼段数（32 / 42 / OpenXR）分组的界面用例。
+ * @brief 骨骼段数（仅 42 段）分组的界面用例。
  */
 class h2StreamConfigWidgetUiTest : public QObject
 {
@@ -52,13 +52,13 @@ private slots:
     /** @brief 没有配置文件时默认勾选 42 段。 */
     void skeletonFormatDefaultsTo42WithoutConfig();
 
-    /** @brief 新增分组位于「位移」与「旋转」之间，且三个选项互斥。 */
-    void skeletonFormatGroupHasThreeExclusiveOptions();
+    /** @brief 分组位于「位移」与「旋转」之间，且只保留 42 段一个选项。 */
+    void skeletonFormatGroupHasOnly42Option();
 
-    /** @brief 打开界面时按 SDK 当前配置回填勾选状态。 */
+    /** @brief 打开界面时始终勾选 42 段（即使 SDK 里残留历史值）。 */
     void skeletonFormatReflectsConfig();
 
-    /** @brief 改选后写回 SDK 配置（三条路径都要覆盖到）。 */
+    /** @brief 写回 SDK 配置时 skeletonFormat 固定为 42 段。 */
     void skeletonFormatWritesBack();
 
 private:

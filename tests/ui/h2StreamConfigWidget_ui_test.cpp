@@ -22,10 +22,12 @@ namespace
 /// 骨骼段数分组的 objectName，见 ui/steamvr/h2StreamConfigWidget.ui。
 const char kFormatGroupName[] = "GBX_skeletonFormat";
 
-/// 三个互斥选项的 objectName，见 ui/steamvr/h2StreamConfigWidget.ui。
-const char kFormat32Name[] = "RB_skeleton32";
+/// 唯一骨骼段数选项的 objectName，见 ui/steamvr/h2StreamConfigWidget.ui。
 const char kFormat42Name[] = "RB_skeleton42";
-const char kFormatOpenXRName[] = "RB_skeletonOpenXR";
+
+/// 已移除的两个旧选项，只用来断言界面上确实不存在了。
+const char kRemovedFormat32Name[] = "RB_skeleton32";
+const char kRemovedFormatOpenXRName[] = "RB_skeletonOpenXR";
 
 /// 被移除的旧提示标签的 objectName（现在只用来断言"确实不存在了"）。
 const char kRemovedHintLabelName[] = "LBL_skeleton_hint";
@@ -43,20 +45,6 @@ T* child(h2StreamConfigWidget* widget, const char* name)
         return nullptr;
     }
     return widget->findChild<T*>(QLatin1String(name));
-}
-
-/// 把枚举映射到对应的单选按钮 objectName；未知值按 32 段处理（与控件回填逻辑一致）。
-const char* radioNameOf(SkeletonFormat_TypeDef format)
-{
-    switch (format)
-    {
-        case SkeletonFormat_42:
-            return kFormat42Name;
-        case SkeletonFormat_OpenXR:
-            return kFormatOpenXRName;
-        default:
-            return kFormat32Name;
-    }
 }
 
 } // namespace
@@ -119,12 +107,10 @@ void h2StreamConfigWidgetUiTest::hintLabelRemoved()
 /**
  * @test   h2StreamConfigWidgetUiTest::skeletonFormatDefaultsTo42WithoutConfig
  * @brief  没有配置文件时，「转发格式」页默认勾选 42 段。
- * @details 目的：新装机器（`Resources/h2GloveConfig/h2StreamConfig.json` 不存在）时，
- *          产品要求默认按 42 段输出；界面必须跟着 SDK 的默认值走，
- *          不能停在 .ui 里写死的 32 段。设计思路：本槽排在会改写流配置的用例之前，
- *          此时 SDK 里就是"没有配置文件"的默认值；先断言 SDK 字段，
- *          再断言界面勾选，避免"界面自己猜"这种假通过。
- * @expected SDK skeletonFormat == SkeletonFormat_42；RB_skeleton42 勾选、RB_skeleton32 未勾选
+ * @details 目的：当前只支持 42 段，界面必须跟着 SDK 默认值走，不能停在 .ui 里写死的旧选项。
+ *          设计思路：本槽排在会改写流配置的用例之前，此时 SDK 里就是默认配置；
+ *          先断言 SDK 字段，再断言界面勾选，并确认 32/OpenXR 按钮已被移除。
+ * @expected SDK skeletonFormat == SkeletonFormat_42；只有 RB_skeleton42 存在且勾选
  * @priority P0
  */
 void h2StreamConfigWidgetUiTest::skeletonFormatDefaultsTo42WithoutConfig()
@@ -135,27 +121,25 @@ void h2StreamConfigWidgetUiTest::skeletonFormatDefaultsTo42WithoutConfig()
              "没有配置文件时 SDK 的默认骨骼段数不是 42");
 
     QRadioButton* radio42 = child<QRadioButton>(m_widget.data(), kFormat42Name);
-    QRadioButton* radio32 = child<QRadioButton>(m_widget.data(), kFormat32Name);
     QVERIFY2(radio42 != nullptr, "缺少 42 段单选按钮 RB_skeleton42");
-    QVERIFY2(radio32 != nullptr, "缺少 32 段单选按钮 RB_skeleton32");
-
-    QVERIFY2(radio42->isChecked(), "没有配置文件时界面没有默认勾选 42 段");
-    QVERIFY2(!radio32->isChecked(), "没有配置文件时界面不该默认勾选 32 段");
+    QVERIFY2(radio42->isChecked(), "没有配置文件时界面没有勾选 42 段");
+    QVERIFY2(child<QRadioButton>(m_widget.data(), kRemovedFormat32Name) == nullptr,
+             "32 段发送格式单选按钮没有从界面移除");
+    QVERIFY2(child<QRadioButton>(m_widget.data(), kRemovedFormatOpenXRName) == nullptr,
+             "OpenXR 发送格式单选按钮没有从界面移除");
 
     m_archive.capture(QStringLiteral("01b-default-format-42"), m_widget.data());
 }
 
 /**
- * @test   h2StreamConfigWidgetUiTest::skeletonFormatGroupHasThreeExclusiveOptions
- * @brief  新增的骨骼段数分组在「位移」与「旋转」之间，三个选项互斥。
- * @details 目的：用户要求 32 / 42 / OpenXR 只能三选一，
- *          且分组位置就排在"位移"和"旋转"两个大类中间。
- *          设计思路：先用布局里的索引断言位置（新分组索引 = 位移 + 1，旋转 = 位移 + 2），
- *          再依次点击三个选项，断言任意时刻只有被点的那一个处于选中状态。
- * @expected 分组存在、位置正确、三选项互斥
+ * @test   h2StreamConfigWidgetUiTest::skeletonFormatGroupHasOnly42Option
+ * @brief  骨骼段数分组位于「位移」与「旋转」之间，且只保留 42 段一个选项。
+ * @details 目的：32 / OpenXR 已从产品形态中移除，界面不能再给用户选择。
+ *          设计思路：用布局索引断言分组位置，再按 objectName 确认旧按钮不存在。
+ * @expected 分组存在、位置正确、只有 RB_skeleton42
  * @priority P0
  */
-void h2StreamConfigWidgetUiTest::skeletonFormatGroupHasThreeExclusiveOptions()
+void h2StreamConfigWidgetUiTest::skeletonFormatGroupHasOnly42Option()
 {
     QGroupBox* formatGroup = child<QGroupBox>(m_widget.data(), kFormatGroupName);
     QVERIFY2(formatGroup != nullptr, "缺少骨骼段数分组 GBX_skeletonFormat");
@@ -178,114 +162,74 @@ void h2StreamConfigWidgetUiTest::skeletonFormatGroupHasThreeExclusiveOptions()
     QCOMPARE(formatIndex, displacementIndex + 1);
     QCOMPARE(rotationIndex, displacementIndex + 2);
 
-    QRadioButton* radio32 = child<QRadioButton>(m_widget.data(), kFormat32Name);
     QRadioButton* radio42 = child<QRadioButton>(m_widget.data(), kFormat42Name);
-    QRadioButton* radioOpenXR = child<QRadioButton>(m_widget.data(), kFormatOpenXRName);
-    QVERIFY2(radio32 != nullptr, "缺少 32 段单选按钮 RB_skeleton32");
     QVERIFY2(radio42 != nullptr, "缺少 42 段单选按钮 RB_skeleton42");
-    QVERIFY2(radioOpenXR != nullptr, "缺少 OpenXR 单选按钮 RB_skeletonOpenXR");
+    QVERIFY2(radio42->isChecked(), "唯一的骨骼段数选项未处于选中状态");
+    QVERIFY2(child<QRadioButton>(m_widget.data(), kRemovedFormat32Name) == nullptr,
+             "界面仍存在 32 段发送格式选项");
+    QVERIFY2(child<QRadioButton>(m_widget.data(), kRemovedFormatOpenXRName) == nullptr,
+             "界面仍存在 OpenXR 发送格式选项");
 
-    QRadioButton* radios[] = {radio32, radio42, radioOpenXR};
-    for (QRadioButton* clicked : radios)
-    {
-        QTest::mouseClick(clicked, Qt::LeftButton);
-        QVERIFY2(clicked->isChecked(), "点击后单选按钮未选中");
-        for (QRadioButton* other : radios)
-        {
-            if (other != clicked)
-            {
-                QVERIFY2(!other->isChecked(), "两个骨骼段数选项同时被选中");
-            }
-        }
-    }
-
-    m_archive.capture(QStringLiteral("02-format-group-exclusive"), m_widget.data(), formatGroup);
+    m_archive.capture(QStringLiteral("02-format-group-only-42"), m_widget.data(), formatGroup);
 }
 
 /**
  * @test   h2StreamConfigWidgetUiTest::skeletonFormatReflectsConfig
- * @brief  打开界面时按 SDK 当前配置勾选对应选项，而不是永远停在 .ui 里的默认值。
- * @details 目的：.ui 里 RB_skeleton32 默认就是勾上的，如果读取链路断开，
- *          "配置=32 时显示 32"这种断言会假通过。
- *          设计思路：先把 SDK 配置改成一个"当前不是它"的非默认值，再重建控件，
- *          断言只有对应选项被勾选。
- * @expected 勾选状态与 SDK 配置一致
- * @priority P0
+ * @brief  打开界面时始终勾选 42 段，即使 SDK 中残留历史配置值。
+ * @details 目的：SDK 已在读取配置时把 0/2 回落到 42；这里额外验证内存里被人为写入
+ *          历史值的极端情况，界面也不能跟着切回已删除的格式。
+ *          设计思路：直接把 skeletonFormat 强转成历史值 0 写进 SDK，重建控件后断言 42 仍选中。
+ * @expected 只有 RB_skeleton42 被勾选
+ * @priority P1
  */
 void h2StreamConfigWidgetUiTest::skeletonFormatReflectsConfig()
 {
     h2GloveStreamConfig cfg;
     CoreSdk_getGloveStreamConfig(&cfg);
-
-    const SkeletonFormat_TypeDef target =
-        (cfg.skeletonFormat == SkeletonFormat_42) ? SkeletonFormat_OpenXR : SkeletonFormat_42;
-    cfg.skeletonFormat = target;
+    cfg.skeletonFormat = static_cast<SkeletonFormat_TypeDef>(0);
     CoreSdk_setGloveStreamConfig(cfg);
 
     rebuildWidget();
     QVERIFY2(m_widget != nullptr, "无法按指定配置构造 h2StreamConfigWidget");
     QVERIFY(QTest::qWaitForWindowExposed(m_widget.data()));
 
-    const char* expectedName = radioNameOf(target);
-    QRadioButton* expected = child<QRadioButton>(m_widget.data(), expectedName);
-    QVERIFY2(expected != nullptr, qPrintable(QStringLiteral("缺少单选按钮 %1").arg(QLatin1String(expectedName))));
-    QVERIFY2(expected->isChecked(),
-             qPrintable(QStringLiteral("配置为 %1 时未勾选对应选项").arg(static_cast<int>(target))));
+    QRadioButton* radio42 = child<QRadioButton>(m_widget.data(), kFormat42Name);
+    QVERIFY2(radio42 != nullptr, "缺少 42 段单选按钮 RB_skeleton42");
+    QVERIFY2(radio42->isChecked(), "SDK 中残留历史格式值时界面没有勾选 42 段");
 
-    QRadioButton* radios[] = {
-        child<QRadioButton>(m_widget.data(), kFormat32Name),
-        child<QRadioButton>(m_widget.data(), kFormat42Name),
-        child<QRadioButton>(m_widget.data(), kFormatOpenXRName),
-    };
-    for (QRadioButton* radio : radios)
-    {
-        QVERIFY2(radio != nullptr, "缺少骨骼段数单选按钮");
-        if (radio != expected)
-        {
-            QVERIFY2(!radio->isChecked(), "非当前配置的选项也被勾选了");
-        }
-    }
-
-    m_archive.capture(QStringLiteral("03-format-reflects-config"), m_widget.data(), expected);
+    m_archive.capture(QStringLiteral("03-format-reflects-config"), m_widget.data(), radio42);
 }
 
 /**
  * @test   h2StreamConfigWidgetUiTest::skeletonFormatWritesBack
- * @brief  改选三个选项后，writeH2StreamConfig() 都会把新格式写回 SDK 配置。
+ * @brief  writeH2StreamConfig() 把 skeletonFormat 固定写回 42 段。
  * @details 目的：设置对话框点「确定」时调用 writeH2StreamConfig()，
  *          漏掉 skeletonFormat 就会让界面选择永远落不到配置文件里。
- *          设计思路：依次点 42 / OpenXR / 32 三个选项，每次都调用写回接口，
- *          再用 CoreSdk_getGloveStreamConfig() 读回来比对枚举值——
- *          三个方向都走一遍，避免只测到一条 if 分支。
- * @expected 读回的 skeletonFormat 与界面所选一致
+ *          设计思路：先把 SDK 里的格式改成历史值 0，再点唯一选项并写回，读回应为 42。
+ * @expected 读回的 skeletonFormat == SkeletonFormat_42
  * @priority P0
  */
 void h2StreamConfigWidgetUiTest::skeletonFormatWritesBack()
 {
-    const struct
+    h2GloveStreamConfig before;
+    CoreSdk_getGloveStreamConfig(&before);
+    before.skeletonFormat = static_cast<SkeletonFormat_TypeDef>(0);
+    CoreSdk_setGloveStreamConfig(before);
+
+    QRadioButton* radio42 = child<QRadioButton>(m_widget.data(), kFormat42Name);
+    QVERIFY2(radio42 != nullptr, "缺少 42 段单选按钮 RB_skeleton42");
+    // CarbonUI 样式的单选按钮被点击时若已选中会切成未选中，先确认状态再决定是否点击。
+    if (!radio42->isChecked())
     {
-        const char* radioName;
-        SkeletonFormat_TypeDef expected;
-    } cases[] = {
-        {kFormat42Name, SkeletonFormat_42},
-        {kFormatOpenXRName, SkeletonFormat_OpenXR},
-        {kFormat32Name, SkeletonFormat_32},
-    };
-
-    for (const auto& testCase : cases)
-    {
-        QRadioButton* radio = child<QRadioButton>(m_widget.data(), testCase.radioName);
-        QVERIFY2(radio != nullptr, qPrintable(QStringLiteral("缺少单选按钮 %1").arg(QLatin1String(testCase.radioName))));
-
-        QTest::mouseClick(radio, Qt::LeftButton);
-        QVERIFY2(radio->isChecked(), "点击后单选按钮未选中");
-
-        m_widget->writeH2StreamConfig();
-
-        h2GloveStreamConfig written;
-        CoreSdk_getGloveStreamConfig(&written);
-        QCOMPARE(static_cast<int>(written.skeletonFormat), static_cast<int>(testCase.expected));
+        QTest::mouseClick(radio42, Qt::LeftButton);
     }
+    QVERIFY2(radio42->isChecked(), "写回前 42 段单选按钮未处于选中状态");
+
+    m_widget->writeH2StreamConfig();
+
+    h2GloveStreamConfig written;
+    CoreSdk_getGloveStreamConfig(&written);
+    QCOMPARE(static_cast<int>(written.skeletonFormat), static_cast<int>(SkeletonFormat_42));
 
     m_archive.capture(QStringLiteral("04-format-writes-back"), m_widget.data());
 }

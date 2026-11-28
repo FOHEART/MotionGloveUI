@@ -55,6 +55,14 @@ else()
   target_compile_options(h2ui_ui_tests PRIVATE -finput-charset=UTF-8 -fexec-charset=UTF-8)
 endif()
 
+# 界面截图必须与正式程序用同一份字体（Windows / Ubuntu WSL 都从 src/Resources/fonts 取）。
+# 作为主工程子项目时 CMAKE_SOURCE_DIR 是主仓库根；单独构建 MotionGloveUI 时找不到就跳过。
+set(H2_UI_BUNDLED_FONT "${CMAKE_SOURCE_DIR}/src/Resources/fonts/HarmonyOS_Sans_SC_Regular.ttf")
+if(EXISTS "${H2_UI_BUNDLED_FONT}")
+  target_compile_definitions(h2ui_ui_tests PRIVATE
+    H2_UI_BUNDLED_FONT="${H2_UI_BUNDLED_FONT}")
+endif()
+
 # ── 运行期依赖部署 ────────────────────────────────────────────────────────
 # 1) Qt 运行时与平台插件（含 offscreen）：windeployqt 会把 Qt5Core/Gui/Widgets/Test
 #    以及 plugins/platforms 一起放到 exe 同级，无需依赖 PATH。
@@ -98,6 +106,15 @@ add_custom_target(h2ui_ui_test_runtime ALL
           "$<TARGET_FILE:MotionGloveLLSDK>" "${H2_UI_TEST_BIN_DIR}"
   COMMENT "Copying MotionGloveUI / MotionGloveLLSDK next to h2ui_ui_tests"
   VERBATIM)
+
+if(EXISTS "${H2_UI_BUNDLED_FONT}")
+  add_custom_command(TARGET h2ui_ui_test_runtime POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory "${H2_UI_TEST_BIN_DIR}/Resources/fonts"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${H2_UI_BUNDLED_FONT}" "${H2_UI_TEST_BIN_DIR}/Resources/fonts/HarmonyOS_Sans_SC_Regular.ttf"
+    COMMENT "Copying bundled HarmonyOS font next to h2ui_ui_tests"
+    VERBATIM)
+endif()
 add_dependencies(h2ui_ui_tests h2ui_ui_test_runtime)
 
 if(WIN32 AND TARGET GloveSteamDriver)
@@ -129,7 +146,7 @@ set_tests_properties(
   Ui.GloveConfigSnapshot
   Ui.StreamConfigFormat
   PROPERTIES
-    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QPA_FONTDIR=C:/Windows/Fonts;UI_TEST_OUTPUT=${H2_UI_TEST_OUTPUT}"
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;UI_TEST_OUTPUT=${H2_UI_TEST_OUTPUT}"
     RESOURCE_LOCK gui_desktop
     TIMEOUT 180
 )

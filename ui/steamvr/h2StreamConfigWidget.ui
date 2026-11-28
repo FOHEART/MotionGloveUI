@@ -264,32 +264,12 @@
            <number>6</number>
           </property>
           <item>
-           <widget class="QRadioButton" name="RB_skeleton32">
-            <property name="text">
-             <string>32段骨骼</string>
-            </property>
-            <property name="checked">
-             <bool>true</bool>
-            </property>
-           </widget>
-          </item>
-          <item>
            <widget class="QRadioButton" name="RB_skeleton42">
             <property name="text">
              <string>42段骨骼</string>
             </property>
             <property name="checked">
-             <bool>false</bool>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QRadioButton" name="RB_skeletonOpenXR">
-            <property name="text">
-             <string>OpenXR骨骼</string>
-            </property>
-            <property name="checked">
-             <bool>false</bool>
+             <bool>true</bool>
             </property>
            </widget>
           </item>

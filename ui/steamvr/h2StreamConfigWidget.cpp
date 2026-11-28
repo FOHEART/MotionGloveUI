@@ -53,9 +53,7 @@ h2StreamConfigWidget::h2StreamConfigWidget(QWidget* parent)
 	//CarbonUIQRadioButton::applyStyle(ui->RB_lockMode, CarbonUIQRadioButton::Radio_Rectangle, 64);
 	CarbonUIQRadioButton::applyStyle(ui->RB_string, CarbonUIQRadioButton::Radio_RightRound, 64);
 
-	CarbonUIQRadioButton::applyStyle(ui->RB_skeleton32, CarbonUIQRadioButton::Radio_LeftRound, 96);
 	CarbonUIQRadioButton::applyStyle(ui->RB_skeleton42, CarbonUIQRadioButton::Radio_Rectangle, 96);
-	CarbonUIQRadioButton::applyStyle(ui->RB_skeletonOpenXR, CarbonUIQRadioButton::Radio_RightRound, 96);
 
 	CarbonUIQRadioButton::applyStyle(ui->RB_skeletonQuat, CarbonUIQRadioButton::Radio_LeftRound, 64);
 	CarbonUIQRadioButton::applyStyle(ui->RB_skeletonEuler, CarbonUIQRadioButton::Radio_RightRound, 64);
@@ -113,24 +111,8 @@ void h2StreamConfigWidget::updateUIFromConfig(void)
 		}
 	}
 
-	switch (cfg.skeletonFormat)
-	{
-		case SkeletonFormat_42:
-		{
-			ui->RB_skeleton42->setChecked(true);
-			break;
-		}
-		case SkeletonFormat_OpenXR:
-		{
-			ui->RB_skeletonOpenXR->setChecked(true);
-			break;
-		}
-		default:
-		{
-			ui->RB_skeleton32->setChecked(true);
-			break;
-		}
-	}
+	// 只支持 42 段；SDK 会把历史配置值回落到 42，这里保持单一选项常驻选中。
+	ui->RB_skeleton42->setChecked(true);
 
 	switch (cfg.skeletonCoordinate)
 	{
@@ -197,18 +179,7 @@ void h2StreamConfigWidget::writeH2StreamConfig(void)
 		cfg.skeletonAttitude = SkeletonAttitude_Quat;
 	}
 
-	if (ui->RB_skeleton32->isChecked())
-	{
-		cfg.skeletonFormat = SkeletonFormat_32;
-	}
-	else if (ui->RB_skeleton42->isChecked())
-	{
-		cfg.skeletonFormat = SkeletonFormat_42;
-	}
-	else if (ui->RB_skeletonOpenXR->isChecked())
-	{
-		cfg.skeletonFormat = SkeletonFormat_OpenXR;
-	}
+	cfg.skeletonFormat = SkeletonFormat_42;
 
 	if (ui->RB_skeletonLocalCoord->isChecked())
 	{
@@ -285,9 +256,7 @@ void h2StreamConfigWidget::retranslateUI()
 	
 	// Update skeleton format radio button texts
 	if (ui) {
-		ui->RB_skeleton32->setText(tr("32段骨骼"));
 		ui->RB_skeleton42->setText(tr("42段骨骼"));
-		ui->RB_skeletonOpenXR->setText(tr("OpenXR骨骼"));
 	}
 	
 	// Update skeleton attitude radio button texts

@@ -32,6 +32,9 @@
 
 #include <QApplication>
 #include <QDir>
+#include <QFileInfo>
+#include <QFontDatabase>
+#include <QGuiApplication>
 #include <QStandardPaths>
 #include <QStringList>
 
@@ -62,6 +65,44 @@ int runClass(QObject* testCase, const QString& className, const QStringList& bas
     return QTest::qExec(testCase, args);
 }
 
+/**
+ * @brief 让界面测试与正式程序使用同一份随包字体（Windows / Ubuntu WSL 一致）。
+ * @details 依次尝试构建期注入的源码字体路径与 exe 同级的 Resources/fonts；
+ *          两者都不存在时保持 Qt 默认字体，用例仍可跑但截图里的中文可能缺字形。
+ * @note 必须在 QApplication 构造之后调用；QFontDatabase 依赖 QGuiApplication 实例。
+ */
+void loadBundledFont()
+{
+    QStringList candidates;
+#ifdef H2_UI_BUNDLED_FONT
+    candidates << QStringLiteral(H2_UI_BUNDLED_FONT);
+#endif
+    candidates << QCoreApplication::applicationDirPath()
+                  + QStringLiteral("/Resources/fonts/HarmonyOS_Sans_SC_Regular.ttf");
+
+    for (const QString& path : candidates)
+    {
+        if (!QFileInfo::exists(path))
+        {
+            continue;
+        }
+        const int id = QFontDatabase::addApplicationFont(path);
+        if (id < 0)
+        {
+            qWarning() << "Failed to load bundled font:" << path;
+            continue;
+        }
+        const QStringList families = QFontDatabase::applicationFontFamilies(id);
+        if (!families.isEmpty())
+        {
+            QGuiApplication::setFont(QFont(families.first()));
+            qInfo() << "UI test font loaded from" << path << ":" << families.first();
+            return;
+        }
+    }
+    qWarning() << "Bundled font not found; UI tests fall back to the system font.";
+}
+
 } // namespace
 
 /**
@@ -81,12 +122,6 @@ int main(int argc, char** argv)
     if (qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM"))
     {
         qputenv("QT_QPA_PLATFORM", "offscreen");
-    }
-
-    // 离屏插件用 freetype 字体库，未指定字体目录时会刷屏警告且拿不到字形
-    if (qEnvironmentVariableIsEmpty("QT_QPA_FONTDIR"))
-    {
-        qputenv("QT_QPA_FONTDIR", "C:/Windows/Fonts");
     }
 
     QStringList args;
@@ -111,6 +146,7 @@ int main(int argc, char** argv)
     }
 
     QApplication app(argc, argv);
+    loadBundledFont();
 
     int failed = 0;
     if (selectedClass.isEmpty() || selectedClass == QStringLiteral("widget"))
