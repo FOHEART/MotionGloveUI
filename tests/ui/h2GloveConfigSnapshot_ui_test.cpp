@@ -13,6 +13,7 @@
 #include "h2SuitMgr.h"
 #include "h2Widget.h"
 
+#include <array>
 #include <QDir>
 #include <QFile>
 #include <QRadioButton>
@@ -272,5 +273,34 @@ void h2GloveConfigSnapshotUiTest::startupRestoresModeFromConfig()
     QVERIFY2(freeLeft->isHidden(), "自由模式面板应当被隐藏");
 
     m_archive.capture(QStringLiteral("startup-lock-yaw"), m_widget.data(), lockLeft);
+}
+
+/**
+ * @test   h2GloveConfigSnapshotUiTest::allCaptureModesRoundTripThroughJson
+ * @brief  三种采集模式写进 JSON 再读回必须保持原值。
+ * @details 目的：用户切换自由模式后日志里有写盘，但下次启动仍显示分指锁定。
+ *          根因是写端按枚举原值（0/1/2）落盘、读端 parseCaptureMode() 只认 0→YawLocked。
+ *          设计思路：直接走 h2GloveMgrToJson() → parseJsonToStruct() 这条真实落盘/加载路径，
+ *          三种模式逐个断言，避免 UI 内存态掩盖配置解析错误。
+ * @expected Free=0、YawLocked=1、Enhanced=2 读回后与写入值一致
+ * @priority P0
+ */
+void h2GloveConfigSnapshotUiTest::allCaptureModesRoundTripThroughJson()
+{
+    h2SuitMgr mgr;
+    const std::array<h2GloveMode_TypeDef, 3> modes = {
+        h2GloveMode_Free, h2GloveMode_YawLocked, h2GloveMode_Enhanced};
+
+    for (const h2GloveMode_TypeDef mode : modes)
+    {
+        h2GloveMgr source;
+        source.SN = 0x3E7702;
+        source.GloveMocapMode = mode;
+
+        const std::string json = mgr.h2GloveMgrToJson(source);
+        h2GloveMgr restored;
+        QVERIFY2(mgr.parseJsonToStruct(json, restored), "套装配置 JSON 解析失败");
+        QCOMPARE(static_cast<int>(restored.GloveMocapMode), static_cast<int>(mode));
+    }
 }
 

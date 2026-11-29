@@ -58,6 +58,9 @@ private slots:
     /** @brief 软件打开（绑定设备 SN）时，按配置里的模式切换模式单选与对应面板。 */
     void startupRestoresModeFromConfig();
 
+    /** @brief 三种采集模式写进 JSON 再读回必须保持原值（防止启动时被回落成分指锁定）。 */
+    void allCaptureModesRoundTripThroughJson();
+
 private:
     QScopedPointer<h2Widget> m_widget; ///< 当前用例的被测控件。
     ScreenshotArchive m_archive{QStringLiteral("h2GloveConfigSnapshotUiTest")}; ///< 截图归档器。
