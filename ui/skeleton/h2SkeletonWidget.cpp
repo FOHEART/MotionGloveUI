@@ -42,31 +42,30 @@ void h2SkeletonWidget::applyStylesheet()
 
 void h2SkeletonWidget::populateSkeletonTree()
 {
-    // Create tree model and populate using KHS32_SkeletonIndex entries
+    // 42 段布局：右手腕根 + 20 段（含 5 个指尖末端），左手腕根 + 20 段。
+    // 指尖末端紧跟本指第 3 节，可直接点击，索引与 3D 场景完全一致，无需 32↔42 映射。
     QStandardItemModel* model = new QStandardItemModel(this);
     model->setHorizontalHeaderLabels(QStringList() << tr("Skeleton"));
 
-    QStandardItem* rightHandItem = new QStandardItem(QString::fromStdString(kinemHumanSkeleton32[KHS32_RightHand]));
+    QStandardItem* rightHandItem = new QStandardItem(QString::fromStdString(kinemHumanSkeleton42[KHSL42_RightHand]));
     rightHandItem->setEditable(false);
-    rightHandItem->setData(static_cast<int>(KHS32_RightHand), kSkeletonIndexRole);
+    rightHandItem->setData(static_cast<int>(KHSL42_RightHand), kSkeletonIndexRole);
 
-    // add children between RightHand and LeftHand
-    for (int i = KHS32_RightHand + 1; i < KHS32_LeftHand; ++i)
+    for (int i = KHSL42_RightHand + 1; i < KHSL42_LeftHand; ++i)
     {
-        QStandardItem* child = new QStandardItem(QString::fromStdString(kinemHumanSkeleton32[i]));
+        QStandardItem* child = new QStandardItem(QString::fromStdString(kinemHumanSkeleton42[i]));
         child->setEditable(false);
         child->setData(i, kSkeletonIndexRole);
         rightHandItem->appendRow(child);
     }
 
-    QStandardItem* leftHandItem = new QStandardItem(QString::fromStdString(kinemHumanSkeleton32[KHS32_LeftHand]));
+    QStandardItem* leftHandItem = new QStandardItem(QString::fromStdString(kinemHumanSkeleton42[KHSL42_LeftHand]));
     leftHandItem->setEditable(false);
-    leftHandItem->setData(static_cast<int>(KHS32_LeftHand), kSkeletonIndexRole);
+    leftHandItem->setData(static_cast<int>(KHSL42_LeftHand), kSkeletonIndexRole);
 
-    // add children between LeftHand and end
-    for (int i = KHS32_LeftHand + 1; i < KHS32_Count; ++i)
+    for (int i = KHSL42_LeftHand + 1; i < KHSL42_Count; ++i)
     {
-        QStandardItem* child = new QStandardItem(QString::fromStdString(kinemHumanSkeleton32[i]));
+        QStandardItem* child = new QStandardItem(QString::fromStdString(kinemHumanSkeleton42[i]));
         child->setEditable(false);
         child->setData(i, kSkeletonIndexRole);
         leftHandItem->appendRow(child);
@@ -87,9 +86,9 @@ void h2SkeletonWidget::populateSkeletonTree()
             {
                 bool ok = false;
                 const int skIndex = idx.data(kSkeletonIndexRole).toInt(&ok);
-                if (ok && skIndex >= 0 && skIndex < KHS32_Count)
+                if (ok && skIndex >= 0 && skIndex < KHSL42_Count)
                 {
-                    qDebug() << "Skeleton:" << kinemHumanSkeleton32[skIndex].c_str();
+                    qDebug() << "Skeleton:" << kinemHumanSkeleton42[skIndex].c_str();
                     emit skeletonSelectionChanged(skIndex);
                 }
                 else
