@@ -120,7 +120,7 @@ h2JoystickCali::~h2JoystickCali()
 void h2JoystickCali::restoreCaliValueFromConfig(void)
 {
 	//保存
-	//h2GloveMgr newX2Suit;
+	//MotionGloveConfigMgr newX2Suit;
 	KHHS32JoystickMessage_TypeDef newX2Suit;
 	bool isFind = CoreSdk_getJoystickBySn(m_sn, newX2Suit);
 	if (isFind)

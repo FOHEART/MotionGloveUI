@@ -76,7 +76,7 @@ public:
 	 *       拇指 X/Y/Z 写进 `angleAdditionEuler[KHS32_*HandThumb1][0..2]`，单位 度（°）。
 	 *       注意不要写成 `*FingerAngleStretch`：那是分指锁定的字段，会互相覆盖。
 	 */
-	void applyUIToConfig(h2GloveMgr& suit) const;
+	void applyUIToConfig(MotionGloveConfigMgr& suit) const;
 
 	/**
 	 * @brief 订阅 LanguageManager 的语言切换信号，触发 retranslateUI()。

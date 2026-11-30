@@ -138,13 +138,13 @@ public:
      *
      * 只收集**当前采集模式**对应的两块面板：三组面板的拇指滑杆共用同一个
      * `angleAdditionEuler[Thumb1]` 字段，全部收集会变成"最后遍历到的那组说了算"，
-     * 而用户实际只能编辑可见的那一组。其余模式的字段保持 h2GloveMgr 的默认值，
+     * 而用户实际只能编辑可见的那一组。其余模式的字段保持 MotionGloveConfigMgr 的默认值，
      * 因此调用方应在 `CoreSdk_ensureX2SuitBySn()` 取到的配置上覆盖写，而不是直接落盘。
      *
      * @return 收集结果；SN 字段不在此填写，由调用方按当前设备补齐。
      * @note 只读控件，不调用 SDK，不依赖设备是否在线，可在无窗口的用例里直接调用。
      */
-    h2GloveMgr collectGloveConfigFromUI() const;
+    MotionGloveConfigMgr collectGloveConfigFromUI() const;
 
 signals:
     /**
@@ -370,7 +370,7 @@ private:
      *                     分指张开/握拳、增强模式角度）与 GloveMocapMode，
      *                     其余字段（骨骼名、Unity 窗口参数等）保持原值。
      */
-    void applyGloveConfigFromUI(h2GloveMgr& suit) const;
+    void applyGloveConfigFromUI(MotionGloveConfigMgr& suit) const;
 
     /**
      * @brief 手套上线：确保配置存在（缺失则创建默认配置）并回填到界面。

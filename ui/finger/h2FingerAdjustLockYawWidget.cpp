@@ -122,7 +122,7 @@ void h2FingerAdjustLockYawWidget::setIsEnable(bool val)
 
 void h2FingerAdjustLockYawWidget::readGloveConfigFileToUI(void)
 {
-	h2GloveMgr newX2Suit;
+	MotionGloveConfigMgr newX2Suit;
 	unsigned int sn = m_gloveSN;
 	bool isFind = CoreSdk_getCurrentX2SuitBySn(sn, newX2Suit);
 	if (isFind)
@@ -191,7 +191,7 @@ void h2FingerAdjustLockYawWidget::onSliderFigureAngleStretchReleased()
 	unsigned int sn = m_gloveSN;
 
 	//保存
-	h2GloveMgr newX2Suit;
+	MotionGloveConfigMgr newX2Suit;
 	bool isFind = CoreSdk_getCurrentX2SuitBySn(sn, newX2Suit);
 	if (isFind)
 	{
@@ -230,7 +230,7 @@ void h2FingerAdjustLockYawWidget::onSliderFigureAngleFistReleased()
 	unsigned int sn = m_gloveSN;
 
 	//保存
-	h2GloveMgr newX2Suit;
+	MotionGloveConfigMgr newX2Suit;
 	bool isFind = CoreSdk_getCurrentX2SuitBySn(sn, newX2Suit);
 	if (isFind)
 	{
@@ -291,7 +291,7 @@ void h2FingerAdjustLockYawWidget::onSliderThumbFigureAngleZReleased()
 {
 	unsigned int m_sn = m_gloveSN;
 	//这里写入h2glove的序列号
-	h2GloveMgr newX2Suit;
+	MotionGloveConfigMgr newX2Suit;
 	bool isFind = CoreSdk_getCurrentX2SuitBySn(m_sn, newX2Suit);
 	if (isFind)
 	{
@@ -324,7 +324,7 @@ void h2FingerAdjustLockYawWidget::onSliderThumbFigureAngleZReleased()
 	}
 }
 
-void h2FingerAdjustLockYawWidget::applyUIToConfig(h2GloveMgr& suit) const
+void h2FingerAdjustLockYawWidget::applyUIToConfig(MotionGloveConfigMgr& suit) const
 {
 	const int thumbIndex = m_bIsLeftHand ? KHS32_LeftHandThumb1 : KHS32_RightHandThumb1;
 	if (!m_bIsLeftHand && !m_bIsRightHand)

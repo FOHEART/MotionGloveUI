@@ -118,7 +118,7 @@ void h2FingerAdjustFreeModeWidget::setIsEnable(bool val)
 
 void h2FingerAdjustFreeModeWidget::readGloveConfigFileToUI(void)
 {
-	h2GloveMgr newX2Suit;
+	MotionGloveConfigMgr newX2Suit;
 	unsigned int sn = m_gloveSN;
 	//m_x2SuitMgr = ((x2SuitMgr *)(MCAPP::Ins()->g_x2SuitMgr));
 	bool isFind = CoreSdk_getCurrentX2SuitBySn(sn, newX2Suit);
@@ -146,7 +146,7 @@ void h2FingerAdjustFreeModeWidget::readGloveConfigFileToUI(void)
 	}
 }
 
-void h2FingerAdjustFreeModeWidget::applyUIToConfig(h2GloveMgr& suit) const
+void h2FingerAdjustFreeModeWidget::applyUIToConfig(MotionGloveConfigMgr& suit) const
 {
 	if (m_bIsLeftHand)
 	{
@@ -301,7 +301,7 @@ void h2FingerAdjustFreeModeWidget::onSliderThumbFigureAngleZReleased()
 {
 	unsigned int m_sn = m_gloveSN;
 	//这里写入h2glove的序列号
-	h2GloveMgr newX2Suit;
+	MotionGloveConfigMgr newX2Suit;
 	bool isFind = CoreSdk_getCurrentX2SuitBySn(m_sn, newX2Suit);
 	if (isFind)
 	{

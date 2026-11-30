@@ -74,7 +74,7 @@ public:
 	 * @note 分指张开写 `*FingerAngleStretch`、握拳写 `*FingerAngleFist`、
 	 *       拇指 X/Y/Z 写进 `angleAdditionEuler[KHS32_*HandThumb1][0..2]`，单位 度（°）。
 	 */
-	void applyUIToConfig(h2GloveMgr& suit) const;
+	void applyUIToConfig(MotionGloveConfigMgr& suit) const;
 
 	/**
 	 * @brief 控制配置项左侧说明标签（如「张开」「握拳」）是否显示。

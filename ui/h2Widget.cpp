@@ -284,7 +284,7 @@ void h2Widget::onGloveCaptureModeChanged(int index)
 	{
 		/*保存套装的配置文件*/
 		/*已经有了信息 更新当前套装的配置信息*/
-		h2GloveMgr newX2Suit;
+		MotionGloveConfigMgr newX2Suit;
 		// 用 ensure 而不是 getCurrent：首次切换模式时配置还不存在，getCurrent 查不到就会
 		// 静默返回，用户的选择永远保存不下来。ensure 会先建一份默认配置（已带着默认模式）
 		// 再按下面的不等判断补写用户真正选中的模式。
@@ -598,7 +598,7 @@ void h2Widget::initUI()
 void h2Widget::readGloveConfigFileToUI(void)
 {
 	/*加载配置文件中的配置*/
-	h2GloveMgr newX2Suit;
+	MotionGloveConfigMgr newX2Suit;
 	//m_x2SuitMgr = ((x2SuitMgr *)(MCAPP::Ins()->g_x2SuitMgr));
 	bool isFind = CoreSdk_getCurrentX2SuitBySn(m_sn, newX2Suit);
 	if (isFind)
@@ -1295,14 +1295,14 @@ int h2Widget::boneLineOpacityPercent() const
 	return ui->SL_boneLineOpacity->value();
 }
 
-h2GloveMgr h2Widget::collectGloveConfigFromUI() const
+MotionGloveConfigMgr h2Widget::collectGloveConfigFromUI() const
 {
-	h2GloveMgr suit;
+	MotionGloveConfigMgr suit;
 	applyGloveConfigFromUI(suit);
 	return suit;
 }
 
-void h2Widget::applyGloveConfigFromUI(h2GloveMgr& suit) const
+void h2Widget::applyGloveConfigFromUI(MotionGloveConfigMgr& suit) const
 {
 	suit.GloveMocapMode = m_MocapGloveMode;
 
@@ -1370,7 +1370,7 @@ void h2Widget::loadGloveConfigToUI()
 	// 缺失时补一份默认配置：否则 readGloveConfigFileToUI() 查不到就直接返回，
 	// 界面上什么都回填不了，后续的保存也没有落点。
 	// ensure 只返回成功与否，不告诉调用方是否新建，所以先用 getCurrent 判断存在性。
-	h2GloveMgr suit;
+	MotionGloveConfigMgr suit;
 	const bool existed = CoreSdk_getCurrentX2SuitBySn(m_sn, suit);
 	if (!CoreSdk_ensureX2SuitBySn(m_sn, suit))
 	{
@@ -1397,7 +1397,7 @@ void h2Widget::saveGloveConfigFromUI()
 
 	// 先取已有配置再叠加界面值：整份覆盖会把骨骼名、Unity 窗口参数等
 	// 不由这些面板管理的字段一起重置成默认值。
-	h2GloveMgr suit;
+	MotionGloveConfigMgr suit;
 	if (!CoreSdk_ensureX2SuitBySn(m_sn, suit))
 	{
 		return;

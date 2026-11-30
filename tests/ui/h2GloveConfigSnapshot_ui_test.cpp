@@ -10,7 +10,7 @@
 
 #include "h2GloveConfigSnapshot_ui_test.h"
 
-#include "h2SuitMgr.h"
+#include "MotionGloveSuitMgr.h"
 #include "h2Widget.h"
 
 #include <array>
@@ -139,7 +139,7 @@ void h2GloveConfigSnapshotUiTest::freeModeThumbAnglesFollowTheirHand()
     QVERIFY2(setSlider(m_widget.data(), kFreeModeRight, kThumbAngleY, -6), "缺少右手拇指 Y 滑杆");
     QVERIFY2(setSlider(m_widget.data(), kFreeModeRight, kThumbAngleZ, 18), "缺少右手拇指 Z 滑杆");
 
-    const h2GloveMgr suit = m_widget->collectGloveConfigFromUI();
+    const MotionGloveConfigMgr suit = m_widget->collectGloveConfigFromUI();
 
     QVERIFY2(isNear(suit.angleAdditionEuler[KHS32_LeftHandThumb1][0], 5.0f), "左手拇指 X 未收集");
     QVERIFY2(isNear(suit.angleAdditionEuler[KHS32_LeftHandThumb1][1], 12.0f), "左手拇指 Y 未收集");
@@ -173,7 +173,7 @@ void h2GloveConfigSnapshotUiTest::lockYawStretchAndFistFollowTheirHand()
     QVERIFY2(setSlider(m_widget.data(), kLockYawRight, kStretch, 20), "缺少右手分指张开滑杆");
     QVERIFY2(setSlider(m_widget.data(), kLockYawRight, kFist, 15), "缺少右手握拳滑杆");
 
-    const h2GloveMgr suit = m_widget->collectGloveConfigFromUI();
+    const MotionGloveConfigMgr suit = m_widget->collectGloveConfigFromUI();
 
     QVERIFY2(isNear(suit.LeftFingerAngleStretch, 12.0f), "左手分指张开未收集");
     QVERIFY2(isNear(suit.LeftFingerAngleFist, -8.0f), "左手握拳角度未收集");
@@ -203,7 +203,7 @@ void h2GloveConfigSnapshotUiTest::enhancedStretchLandsInEnhancedField()
     QVERIFY2(setSlider(m_widget.data(), kEnhancedLeft, kStretch, 9), "缺少左手增强模式滑杆");
     QVERIFY2(setSlider(m_widget.data(), kEnhancedRight, kStretch, 21), "缺少右手增强模式滑杆");
 
-    const h2GloveMgr suit = m_widget->collectGloveConfigFromUI();
+    const MotionGloveConfigMgr suit = m_widget->collectGloveConfigFromUI();
 
     QVERIFY2(isNear(suit.LeftFingerEnhancedModeFistAngle, 9.0f), "左手增强模式角度未收集");
     QVERIFY2(isNear(suit.RightFingerEnhancedModeFistAngle, 21.0f), "右手增强模式角度未收集");
@@ -232,7 +232,7 @@ void h2GloveConfigSnapshotUiTest::modeSwitchPersistsToSuitConfig()
     QVERIFY2(mixRadio != nullptr, "缺少 RB_mixMode 单选按钮");
     mixRadio->click();
 
-    h2GloveMgr suit;
+    MotionGloveConfigMgr suit;
     QVERIFY2(CoreSdk_getCurrentX2SuitBySn(sn, suit),
              "切换模式后配置里应当存在该序列号（首次切换要创建配置）");
     QVERIFY2(suit.GloveMocapMode == h2GloveMode_Enhanced,
@@ -251,7 +251,7 @@ void h2GloveConfigSnapshotUiTest::modeSwitchPersistsToSuitConfig()
 void h2GloveConfigSnapshotUiTest::startupRestoresModeFromConfig()
 {
     const unsigned int sn = 0x3E7702;
-    h2GloveMgr stored;
+    MotionGloveConfigMgr stored;
     stored.SN = sn;
     stored.GloveMocapMode = h2GloveMode_YawLocked;
     CoreSdk_updateX2SuitMgrVec(sn, stored);
@@ -280,25 +280,25 @@ void h2GloveConfigSnapshotUiTest::startupRestoresModeFromConfig()
  * @brief  三种采集模式写进 JSON 再读回必须保持原值。
  * @details 目的：用户切换自由模式后日志里有写盘，但下次启动仍显示分指锁定。
  *          根因是写端按枚举原值（0/1/2）落盘、读端 parseCaptureMode() 只认 0→YawLocked。
- *          设计思路：直接走 h2GloveMgrToJson() → parseJsonToStruct() 这条真实落盘/加载路径，
+ *          设计思路：直接走 MotionGloveConfigMgrToJson() → parseJsonToStruct() 这条真实落盘/加载路径，
  *          三种模式逐个断言，避免 UI 内存态掩盖配置解析错误。
  * @expected Free=0、YawLocked=1、Enhanced=2 读回后与写入值一致
  * @priority P0
  */
 void h2GloveConfigSnapshotUiTest::allCaptureModesRoundTripThroughJson()
 {
-    h2SuitMgr mgr;
+    MotionGloveSuitMgr mgr;
     const std::array<h2GloveMode_TypeDef, 3> modes = {
         h2GloveMode_Free, h2GloveMode_YawLocked, h2GloveMode_Enhanced};
 
     for (const h2GloveMode_TypeDef mode : modes)
     {
-        h2GloveMgr source;
+        MotionGloveConfigMgr source;
         source.SN = 0x3E7702;
         source.GloveMocapMode = mode;
 
-        const std::string json = mgr.h2GloveMgrToJson(source);
-        h2GloveMgr restored;
+        const std::string json = mgr.MotionGloveConfigMgrToJson(source);
+        MotionGloveConfigMgr restored;
         QVERIFY2(mgr.parseJsonToStruct(json, restored), "套装配置 JSON 解析失败");
         QCOMPARE(static_cast<int>(restored.GloveMocapMode), static_cast<int>(mode));
     }

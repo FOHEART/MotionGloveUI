@@ -247,8 +247,8 @@ void h2Widget::writeOKCaliConfigToFile(void)
 		/*没找到*/
 		return;
 	}
-	x2Mgr.m_h2GloveMgr.angleAdditionEuler[KHS32_LeftHandThumb1][1] = v.lefthandThumbRatio;
-	x2Mgr.m_h2GloveMgr.angleAdditionEuler[KHS32_LeftHandIndex1][1] = v.lefthandIndexRatio;
+	x2Mgr.m_MotionGloveConfigMgr.angleAdditionEuler[KHS32_LeftHandThumb1][1] = v.lefthandThumbRatio;
+	x2Mgr.m_MotionGloveConfigMgr.angleAdditionEuler[KHS32_LeftHandIndex1][1] = v.lefthandIndexRatio;
 
 	m_x2SuitMgr->updateX2SuitMgrVec(x2Mgr);
 }

@@ -73,7 +73,7 @@ public:
 	 * @note 拇指 X/Y/Z 写进 `angleAdditionEuler[KHS32_*HandThumb1][0..2]`，单位 度（°）；
 	 *       左右手实例各写自己的关节，未设置左右手的实例直接返回。
 	 */
-	void applyUIToConfig(h2GloveMgr& suit) const;
+	void applyUIToConfig(MotionGloveConfigMgr& suit) const;
 
 	/**
 	 * @brief 订阅 LanguageManager 的语言切换信号，触发 retranslateUI()。
