@@ -372,8 +372,8 @@ void h2Widget::onH2MonitorTimer()
 		m_gloveOnline = anyHandOnline;
 	}
 
-	ui->LBL_leftHandFR->setText(QString::number(leftStatus.frameRate) + tr(" fps / fps"));
-	ui->LBL_rightHandFR->setText(QString::number(rightStatus.frameRate) + tr(" fps / fps"));
+	ui->LBL_leftHandFR->setText(QString::number(leftStatus.frameRate) + tr(" fps"));
+	ui->LBL_rightHandFR->setText(QString::number(rightStatus.frameRate) + tr(" fps"));
 }
 
 /*
