@@ -52,7 +52,7 @@ cmake --build out/build/vs-x64-debug --config Debug --target MotionGloveUI
 
 ## 套装配置的读写时机（h2Widget）
 
-配置存在 `<exe 目录>/Resources/h2GloveConfig/h2GloveConfig_<HEX SN>.json`，由 MotionGloveLLSDK 读写。
+配置存在 `<exe 目录>/Resources/motionGloveConfig/motionGloveConfig_<HEX SN>.json`，由 MotionGloveLLSDK 读写。
 时机约定（改这块前先看 [src/core/h2GloveConfigSync.h](src/core/h2GloveConfigSync.h)）：
 
 | 时机 | 动作 | 入口 |
