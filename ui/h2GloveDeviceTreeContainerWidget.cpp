@@ -16,7 +16,7 @@
 #include <QtCore/QTimer>
 #include <QtCore/QMetaObject>
 
-#include "h2sdk.h"
+#include "motionGloveSDK.h"
 
 h2GloveDeviceTreeContainerWidget::h2GloveDeviceTreeContainerWidget(QWidget *parent)
 	: QWidget(parent, Qt::Dialog)

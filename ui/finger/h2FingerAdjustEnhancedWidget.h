@@ -13,7 +13,7 @@
 
 #include <QtWidgets/QWidget>
 #include "ui_h2FingerAdjustEnhancedWidget.h"
-#include "h2sdk.h"
+#include "motionGloveSDK.h"
 
 /**
  * @brief 手指角度调节面板（增强模式）。

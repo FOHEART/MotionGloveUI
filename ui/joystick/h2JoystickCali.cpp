@@ -11,7 +11,7 @@
 
 //#include "stdafx.h"
 #include "h2JoystickCali.h"
-#include "h2sdk.h"
+#include "motionGloveSDK.h"
 #include <QtGui/QMovie>
 #ifdef _WIN32
 #include <windows.h>

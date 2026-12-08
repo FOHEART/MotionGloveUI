@@ -17,7 +17,7 @@
 
 #include "ui_test_support.h"
 
-#include "h2sdk.h"
+#include "motionGloveSDK.h"
 
 // QScopedPointer 的清理器要求类型完整，这里直接包含被测类头文件。
 #include "h2StreamConfigWidget.h"
@@ -67,5 +67,5 @@ private:
 
     QScopedPointer<h2StreamConfigWidget> m_widget; ///< 当前用例的被测控件。
     ScreenshotArchive m_archive{QStringLiteral("h2StreamConfigWidgetUiTest")}; ///< 截图归档器。
-    h2GloveStreamConfig m_originalConfig; ///< 用例开始前的 SDK 配置，cleanupTestCase 还原。
+    MotionGloveStreamConfig m_originalConfig; ///< 用例开始前的 SDK 配置，cleanupTestCase 还原。
 };

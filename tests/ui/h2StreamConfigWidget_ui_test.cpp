@@ -115,7 +115,7 @@ void h2StreamConfigWidgetUiTest::hintLabelRemoved()
  */
 void h2StreamConfigWidgetUiTest::skeletonFormatDefaultsTo42WithoutConfig()
 {
-    h2GloveStreamConfig cfg;
+    MotionGloveStreamConfig cfg;
     CoreSdk_getGloveStreamConfig(&cfg);
     QVERIFY2(cfg.skeletonFormat == SkeletonFormat_42,
              "没有配置文件时 SDK 的默认骨骼段数不是 42");
@@ -184,7 +184,7 @@ void h2StreamConfigWidgetUiTest::skeletonFormatGroupHasOnly42Option()
  */
 void h2StreamConfigWidgetUiTest::skeletonFormatReflectsConfig()
 {
-    h2GloveStreamConfig cfg;
+    MotionGloveStreamConfig cfg;
     CoreSdk_getGloveStreamConfig(&cfg);
     cfg.skeletonFormat = static_cast<SkeletonFormat_TypeDef>(0);
     CoreSdk_setGloveStreamConfig(cfg);
@@ -211,7 +211,7 @@ void h2StreamConfigWidgetUiTest::skeletonFormatReflectsConfig()
  */
 void h2StreamConfigWidgetUiTest::skeletonFormatWritesBack()
 {
-    h2GloveStreamConfig before;
+    MotionGloveStreamConfig before;
     CoreSdk_getGloveStreamConfig(&before);
     before.skeletonFormat = static_cast<SkeletonFormat_TypeDef>(0);
     CoreSdk_setGloveStreamConfig(before);
@@ -227,7 +227,7 @@ void h2StreamConfigWidgetUiTest::skeletonFormatWritesBack()
 
     m_widget->writeH2StreamConfig();
 
-    h2GloveStreamConfig written;
+    MotionGloveStreamConfig written;
     CoreSdk_getGloveStreamConfig(&written);
     QCOMPARE(static_cast<int>(written.skeletonFormat), static_cast<int>(SkeletonFormat_42));
 

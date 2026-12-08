@@ -23,7 +23,7 @@
 
 #endif
 
-#include "h2sdk.h"
+#include "motionGloveSDK.h"
 #include <QtCore/QMetaObject>
 #include <QtCore/QCoreApplication>
 

@@ -34,7 +34,7 @@ target_include_directories(h2ui_ui_tests PRIVATE
 )
 
 # 被测控件由 MotionGloveUI 导出；QtTest 提供 QTest 断言与事件注入
-# h2Widget.h 公开包含 h2sdk.h，因此编译期还需要 MotionGloveLLSDK 的头文件目录
+# h2Widget.h 公开包含 motionGloveSDK.h，因此编译期还需要 MotionGloveLLSDK 的头文件目录
 target_link_libraries(h2ui_ui_tests PRIVATE
   MotionGloveUI
   MotionGloveLLSDK

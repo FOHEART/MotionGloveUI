@@ -12,7 +12,7 @@
 #pragma once
 #include <QtWidgets/QWidget>
 #include "ui_h2GestureContainer.h"
-#include "h2sdk.h"
+#include "motionGloveSDK.h"
 
 /**
  * @brief 手势调试窗口：集中展示左右手五根手指的实时值与当前手势。

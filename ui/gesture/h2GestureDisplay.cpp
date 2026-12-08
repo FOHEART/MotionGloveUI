@@ -19,7 +19,7 @@
 #else
 
 #endif
-#include "h2sdk.h"
+#include "motionGloveSDK.h"
 #include <array>
 
 h2GestureDisplay::h2GestureDisplay(QWidget* parent)

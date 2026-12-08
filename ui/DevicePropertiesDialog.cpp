@@ -13,7 +13,7 @@
 #include "../include/DevicePropertiesDialog.h"
 
 #include "CarbonUIDialog.h"
-#include "h2sdk.h"
+#include "motionGloveSDK.h"
 
 #include <QtCore/QCoreApplication>
 #include <QtCore/QString>

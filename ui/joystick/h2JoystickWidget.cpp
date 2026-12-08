@@ -18,7 +18,7 @@
 #include <iostream>
 #include <sstream>
 #include <iomanip> // 包含 std::setprecision 的头文件
-#include "h2sdk.h"
+#include "motionGloveSDK.h"
 
 h2JoystickWidget::h2JoystickWidget(QWidget* parent)
 	: QWidget(parent)

@@ -11,7 +11,7 @@
 
 #include "../../include/h2StreamConfigWidget.h"
 
-#include "h2sdk.h"
+#include "motionGloveSDK.h"
 #include "ui_h2StreamConfigWidget.h"
 
 #include "CarbonUIClass.h"
@@ -93,7 +93,7 @@ h2StreamConfigWidget::~h2StreamConfigWidget() = default;
 
 void h2StreamConfigWidget::updateUIFromConfig(void)
 {
-	h2GloveStreamConfig cfg;
+	MotionGloveStreamConfig cfg;
 	CoreSdk_getGloveStreamConfig(&cfg);
 
 	ui->GBX_sensor->setVisible(false);
@@ -130,32 +130,32 @@ void h2StreamConfigWidget::updateUIFromConfig(void)
 
 	switch (cfg.channelOrder)
 	{
-		case H2Euler_XYZ:
+		case MotionGloveEuler_XYZ:
 		{
 			ui->RB_xyz->setChecked(true);
 			break;
 		}
-		case H2Euler_XZY:
+		case MotionGloveEuler_XZY:
 		{
 			ui->RB_xzy->setChecked(true);
 			break;
 		}
-		case H2Euler_YXZ:
+		case MotionGloveEuler_YXZ:
 		{
 			ui->RB_yxz->setChecked(true);
 			break;
 		}
-		case H2Euler_YZX:
+		case MotionGloveEuler_YZX:
 		{
 			ui->RB_yzx->setChecked(true);
 			break;
 		}
-		case H2Euler_ZXY:
+		case MotionGloveEuler_ZXY:
 		{
 			ui->RB_zxy->setChecked(true);
 			break;
 		}
-		case H2Euler_ZYX:
+		case MotionGloveEuler_ZYX:
 		{
 			ui->RB_zyx->setChecked(true);
 			break;
@@ -167,7 +167,7 @@ void h2StreamConfigWidget::updateUIFromConfig(void)
 
 void h2StreamConfigWidget::writeH2StreamConfig(void)
 {
-	h2GloveStreamConfig cfg;
+	MotionGloveStreamConfig cfg;
 	CoreSdk_getGloveStreamConfig(&cfg);
 
 	if (ui->RB_skeletonEuler->isChecked())
@@ -194,27 +194,27 @@ void h2StreamConfigWidget::writeH2StreamConfig(void)
 
 	if (ui->RB_xyz->isChecked())
 	{
-		cfg.channelOrder = H2Euler_XYZ;
+		cfg.channelOrder = MotionGloveEuler_XYZ;
 	}
 	else if (ui->RB_xzy->isChecked())
 	{
-		cfg.channelOrder = H2Euler_XZY;
+		cfg.channelOrder = MotionGloveEuler_XZY;
 	}
 	else if (ui->RB_yxz->isChecked())
 	{
-		cfg.channelOrder = H2Euler_YXZ;
+		cfg.channelOrder = MotionGloveEuler_YXZ;
 	}
 	else if (ui->RB_yzx->isChecked())
 	{
-		cfg.channelOrder = H2Euler_YZX;
+		cfg.channelOrder = MotionGloveEuler_YZX;
 	}
 	else if (ui->RB_zxy->isChecked())
 	{
-		cfg.channelOrder = H2Euler_ZXY;
+		cfg.channelOrder = MotionGloveEuler_ZXY;
 	}
 	else if (ui->RB_zyx->isChecked())
 	{
-		cfg.channelOrder = H2Euler_ZYX;
+		cfg.channelOrder = MotionGloveEuler_ZYX;
 	}
 
 	CoreSdk_setGloveStreamConfig(cfg);

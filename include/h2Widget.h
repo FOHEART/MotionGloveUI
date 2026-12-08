@@ -25,7 +25,7 @@
 #include <QtCore/QThread>
 #include <QtMultimedia/QMediaPlayer>
 #include <QtMultimediaWidgets/QVideoWidget>
-#include "h2sdk.h"
+#include "motionGloveSDK.h"
 namespace Ui { class h2Widget; }
 class h2SkeletonWidget;
 

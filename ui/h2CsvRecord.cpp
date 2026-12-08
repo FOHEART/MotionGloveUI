@@ -10,7 +10,7 @@
  */
 
 #include "h2CsvRecord.h"
-#include "h2sdk.h"
+#include "motionGloveSDK.h"
 
 #include <string>
 

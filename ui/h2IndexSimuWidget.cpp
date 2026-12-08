@@ -11,7 +11,7 @@
 
 //#include "stdafx.h"
 #include "h2IndexSimuWidget.h"
-#include "h2sdk.h"
+#include "motionGloveSDK.h"
 
 h2IndexSimuWidget::h2IndexSimuWidget(QWidget *parent)
 	: QWidget(parent)

@@ -13,7 +13,7 @@
 
 #include <QtWidgets/QWidget>
 #include "ui_h2FingerAdjustLockYawWidget.h"
-#include "h2sdk.h"
+#include "motionGloveSDK.h"
 
 /**
  * @brief 手指角度调节面板（锁定偏航模式）。

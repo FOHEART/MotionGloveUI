@@ -24,7 +24,7 @@ namespace Ui { class h2StreamConfigWidget; }
  *          配置的读取与写回都通过 MotionGloveLLSDK 完成，
  *          控件本身不保存配置副本。
  *          「骨骼段数」分组只暴露 42 段（当前唯一支持的格式），
- *          `writeH2StreamConfig()` 把 `h2GloveStreamConfig::skeletonFormat` 固定写回 42。
+ *          `writeH2StreamConfig()` 把 `MotionGloveStreamConfig::skeletonFormat` 固定写回 42。
  */
 class LIBH2UI_API h2StreamConfigWidget : public QWidget
 {

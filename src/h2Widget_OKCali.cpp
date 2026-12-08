@@ -11,8 +11,8 @@
 
 //#include "stdafx.h"
 #include "../include/h2Widget.h"
-#include "h2Calibration.h"
-#include "h2sdk.h"
+#include "motionGloveCalibration.h"
+#include "motionGloveSDK.h"
 #include "core/h2RatioConversion.h"
 
 #if H2_OKCALI_FUNC_EN

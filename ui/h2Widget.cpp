@@ -19,7 +19,7 @@
 #include <cmath>
 #include "../include/h2Widget.h"
 #include "ui_h2Widget.h"
-#include "h2sdk_def.h"
+#include "motionGloveSDK_def.h"
 #include "core/h2GloveConfigSync.h"
 #include "ui/finger/h2FingerAdjustFreeModeWidget.h"
 #include "ui/finger/h2FingerAdjustLockYawWidget.h"

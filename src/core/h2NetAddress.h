@@ -5,7 +5,7 @@
  * @version 1.0.0
  *
  * @details
- * h2GloveStreamConfig::BroadcastAddr 是 SDK 结构体里的定长字符数组，
+ * MotionGloveStreamConfig::BroadcastAddr 是 SDK 结构体里的定长字符数组，
  * 内容形如 "192.168.1.10:5000,192.168.1.11:5000"。界面侧需要把表格里
  * 的多行地址拼成一个串再写入该数组，长度超出时必须截断。
  *

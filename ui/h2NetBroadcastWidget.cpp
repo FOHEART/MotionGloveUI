@@ -26,7 +26,7 @@
 #include "CarbonUIQTreeWidget.h"
 #include "groupboxcollapser.h"
 
-#include "h2sdk.h"
+#include "motionGloveSDK.h"
 #include "core/h2NetAddress.h"
 
 
@@ -95,7 +95,7 @@ void h2NetBroadcastWidget::writeH2StreamConfig()
 
 	const QString broadcastAddr = h2core::joinNonEmpty(addrEntries);
 
-	h2GloveStreamConfig cfg;
+	MotionGloveStreamConfig cfg;
 	CoreSdk_getGloveStreamConfig(&cfg);
 
 	// 缓冲区放不下时按整项截断，避免写出 "ip:500" 这类半截地址
@@ -217,7 +217,7 @@ void h2NetBroadcastWidget::addIPPortRow(const QString &ip, const QString &port)
 
 void h2NetBroadcastWidget::loadLocalIPAddressFromConfigFile()
 {
-	h2GloveStreamConfig cfg;
+	MotionGloveStreamConfig cfg;
 	CoreSdk_getGloveStreamConfig(&cfg);
 
 	//print cfg for debug

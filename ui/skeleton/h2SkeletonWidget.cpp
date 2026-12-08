@@ -10,7 +10,7 @@
  */
 
 #include "h2SkeletonWidget.h"
-#include "common_define_glove_hw.h"
+#include "MotionGloveSDKTypes.h"
 #include <QStandardItemModel>
 #include <QAbstractItemView>
 #include <QDebug>
