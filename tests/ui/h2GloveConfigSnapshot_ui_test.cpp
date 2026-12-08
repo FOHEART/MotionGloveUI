@@ -220,7 +220,7 @@ void h2GloveConfigSnapshotUiTest::enhancedStretchLandsInEnhancedField()
  * @details 目的：早期实现只改界面可见性，配置里仍写着旧模式，重启后回到旧模式，
  *          用户会认为"模式选择没保存"。设计思路：绑定一个 SN 后点击单选按钮
  *          （与用户操作同一条信号路径），再从 SDK 读回该 SN 的配置断言模式已更新。
- * @expected getCurrentX2SuitBySn 命中，且 GloveMocapMode == h2GloveMode_Enhanced
+ * @expected getCurrentX2SuitBySn 命中，且 GloveMocapMode == MotionGloveMode_Enhanced
  * @priority P0
  */
 void h2GloveConfigSnapshotUiTest::modeSwitchPersistsToSuitConfig()
@@ -235,7 +235,7 @@ void h2GloveConfigSnapshotUiTest::modeSwitchPersistsToSuitConfig()
     MotionGloveConfigMgr suit;
     QVERIFY2(CoreSdk_getCurrentX2SuitBySn(sn, suit),
              "切换模式后配置里应当存在该序列号（首次切换要创建配置）");
-    QVERIFY2(suit.GloveMocapMode == h2GloveMode_Enhanced,
+    QVERIFY2(suit.GloveMocapMode == MotionGloveMode_Enhanced,
              "切换到的模式没有写进套装配置");
 }
 
@@ -253,7 +253,7 @@ void h2GloveConfigSnapshotUiTest::startupRestoresModeFromConfig()
     const unsigned int sn = 0x3E7702;
     MotionGloveConfigMgr stored;
     stored.SN = sn;
-    stored.GloveMocapMode = h2GloveMode_YawLocked;
+    stored.GloveMocapMode = MotionGloveMode_YawLocked;
     CoreSdk_updateX2SuitMgrVec(sn, stored);
 
     m_widget.reset(new h2Widget());
@@ -288,10 +288,10 @@ void h2GloveConfigSnapshotUiTest::startupRestoresModeFromConfig()
 void h2GloveConfigSnapshotUiTest::allCaptureModesRoundTripThroughJson()
 {
     MotionGloveSuitMgr mgr;
-    const std::array<h2GloveMode_TypeDef, 3> modes = {
-        h2GloveMode_Free, h2GloveMode_YawLocked, h2GloveMode_Enhanced};
+    const std::array<MotionGloveMode_TypeDef, 3> modes = {
+        MotionGloveMode_Free, MotionGloveMode_YawLocked, MotionGloveMode_Enhanced};
 
-    for (const h2GloveMode_TypeDef mode : modes)
+    for (const MotionGloveMode_TypeDef mode : modes)
     {
         MotionGloveConfigMgr source;
         source.SN = 0x3E7702;

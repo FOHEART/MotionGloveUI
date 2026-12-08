@@ -35,14 +35,14 @@ QString onlineText(bool online, bool chinese)
 }
 
 /** @brief 把 SDK 连接类型枚举按当前语言翻译成中文 / 英文文案。 */
-QString connectionText(H2_SDK_ConnectionType type, bool chinese)
+QString connectionText(MotionGloveSDK_ConnectionType type, bool chinese)
 {
   switch (type) {
-    case H2_SDK_CONN_WIRED:
+    case MotionGloveSDK_CONN_WIRED:
       return chinese ? QStringLiteral("有线连接") : QStringLiteral("Wired");
-    case H2_SDK_CONN_WIRELESS:
+    case MotionGloveSDK_CONN_WIRELESS:
       return chinese ? QStringLiteral("无线连接") : QStringLiteral("Wireless");
-    case H2_SDK_CONN_UNKNOWN:
+    case MotionGloveSDK_CONN_UNKNOWN:
     default:
       return chinese ? QStringLiteral("未连接") : QStringLiteral("Not connected");
   }
@@ -196,9 +196,9 @@ void DevicePropertiesDialog::refreshStatus()
   m_rightConnValue->setText(connectionText(rightInfo.connectionType, chinese));
 
   // 无线时 dongle 串口名对左右手相同；为免歧义，仅有线时显示 COM 端口。
-  m_leftComValue->setText(leftInfo.connectionType == H2_SDK_CONN_WIRED
+  m_leftComValue->setText(leftInfo.connectionType == MotionGloveSDK_CONN_WIRED
       ? QString::fromLatin1(leftInfo.comPort) : QStringLiteral("-"));
-  m_rightComValue->setText(rightInfo.connectionType == H2_SDK_CONN_WIRED
+  m_rightComValue->setText(rightInfo.connectionType == MotionGloveSDK_CONN_WIRED
       ? QString::fromLatin1(rightInfo.comPort) : QStringLiteral("-"));
 }
 

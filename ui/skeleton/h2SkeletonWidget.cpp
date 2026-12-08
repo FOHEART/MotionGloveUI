@@ -47,11 +47,11 @@ void h2SkeletonWidget::populateSkeletonTree()
     QStandardItemModel* model = new QStandardItemModel(this);
     model->setHorizontalHeaderLabels(QStringList() << tr("Skeleton"));
 
-    QStandardItem* rightHandItem = new QStandardItem(QString::fromStdString(kinemHumanSkeleton42[KHSL42_RightHand]));
+    QStandardItem* rightHandItem = new QStandardItem(QString::fromStdString(kinemHumanSkeleton42[KHS42_RightHand]));
     rightHandItem->setEditable(false);
-    rightHandItem->setData(static_cast<int>(KHSL42_RightHand), kSkeletonIndexRole);
+    rightHandItem->setData(static_cast<int>(KHS42_RightHand), kSkeletonIndexRole);
 
-    for (int i = KHSL42_RightHand + 1; i < KHSL42_LeftHand; ++i)
+    for (int i = KHS42_RightHand + 1; i < KHS42_LeftHand; ++i)
     {
         QStandardItem* child = new QStandardItem(QString::fromStdString(kinemHumanSkeleton42[i]));
         child->setEditable(false);
@@ -59,11 +59,11 @@ void h2SkeletonWidget::populateSkeletonTree()
         rightHandItem->appendRow(child);
     }
 
-    QStandardItem* leftHandItem = new QStandardItem(QString::fromStdString(kinemHumanSkeleton42[KHSL42_LeftHand]));
+    QStandardItem* leftHandItem = new QStandardItem(QString::fromStdString(kinemHumanSkeleton42[KHS42_LeftHand]));
     leftHandItem->setEditable(false);
-    leftHandItem->setData(static_cast<int>(KHSL42_LeftHand), kSkeletonIndexRole);
+    leftHandItem->setData(static_cast<int>(KHS42_LeftHand), kSkeletonIndexRole);
 
-    for (int i = KHSL42_LeftHand + 1; i < KHSL42_Count; ++i)
+    for (int i = KHS42_LeftHand + 1; i < KHS42_Count; ++i)
     {
         QStandardItem* child = new QStandardItem(QString::fromStdString(kinemHumanSkeleton42[i]));
         child->setEditable(false);
@@ -86,7 +86,7 @@ void h2SkeletonWidget::populateSkeletonTree()
             {
                 bool ok = false;
                 const int skIndex = idx.data(kSkeletonIndexRole).toInt(&ok);
-                if (ok && skIndex >= 0 && skIndex < KHSL42_Count)
+                if (ok && skIndex >= 0 && skIndex < KHS42_Count)
                 {
                     qDebug() << "Skeleton:" << kinemHumanSkeleton42[skIndex].c_str();
                     emit skeletonSelectionChanged(skIndex);

@@ -239,7 +239,7 @@ void h2Widget::setSNAndAN(const unsigned int& suitNumber3E,
 
 }
 
-void h2Widget::applyMocapModeWidgetVisibility(h2GloveMode_TypeDef mode)
+void h2Widget::applyMocapModeWidgetVisibility(MotionGloveMode_TypeDef mode)
 {
 	WIG_fingerAdjustFreeMode_LH->setVisible(false);
 	WIG_fingerAdjustFreeMode_RH->setVisible(false);
@@ -250,15 +250,15 @@ void h2Widget::applyMocapModeWidgetVisibility(h2GloveMode_TypeDef mode)
 
 	switch (mode)
 	{
-		case h2GloveMode_Free:
+		case MotionGloveMode_Free:
 			WIG_fingerAdjustFreeMode_LH->setVisible(true);
 			WIG_fingerAdjustFreeMode_RH->setVisible(true);
 			break;
-		case h2GloveMode_YawLocked:
+		case MotionGloveMode_YawLocked:
 			WIG_fingerAdjustLockYaw_LH->setVisible(true);
 			WIG_fingerAdjustLockYaw_RH->setVisible(true);
 			break;
-		case h2GloveMode_Enhanced:
+		case MotionGloveMode_Enhanced:
 			WIG_fingerAdjustEnhanced_LH->setVisible(true);
 			WIG_fingerAdjustEnhanced_RH->setVisible(true);
 			break;
@@ -271,7 +271,7 @@ void h2Widget::onGloveCaptureModeChanged(int index)
 {
 #if 1
 	printf("onGloveCaptureModeChanged:%d\r\n", index);
-	m_MocapGloveMode = (h2GloveMode_TypeDef)index;
+	m_MocapGloveMode = (MotionGloveMode_TypeDef)index;
 
 	// 未绑定设备时仍要切换可见性：软件刚打开、还没有设备时点击模式按钮，界面同样要跟着变。
 	const bool hasDevice = (m_sn != 0);
@@ -301,17 +301,17 @@ void h2Widget::onGloveCaptureModeChanged(int index)
 	applyMocapModeWidgetVisibility(m_MocapGloveMode);
 	switch (m_MocapGloveMode)
 	{
-		case h2GloveMode_Free:
+		case MotionGloveMode_Free:
 			((h2FingerAdjustFreeModeWidget*)WIG_fingerAdjustFreeMode_LH)->readGloveConfigFileToUI();
 			((h2FingerAdjustFreeModeWidget*)WIG_fingerAdjustFreeMode_RH)->readGloveConfigFileToUI();
 			CoreSdk_setMode(m_sn, m_MocapGloveMode);
 			break;
-		case h2GloveMode_YawLocked:
+		case MotionGloveMode_YawLocked:
 			((h2FingerAdjustLockYawWidget*)WIG_fingerAdjustLockYaw_LH)->readGloveConfigFileToUI();
 			((h2FingerAdjustLockYawWidget*)WIG_fingerAdjustLockYaw_RH)->readGloveConfigFileToUI();
 			CoreSdk_setMode(m_sn, m_MocapGloveMode);
 			break;
-		case h2GloveMode_Enhanced:
+		case MotionGloveMode_Enhanced:
 			((h2FingerAdjustEnhancedWidget*)WIG_fingerAdjustEnhanced_LH)->readGloveConfigFileToUI();
 			((h2FingerAdjustEnhancedWidget*)WIG_fingerAdjustEnhanced_RH)->readGloveConfigFileToUI();
 			CoreSdk_setMode(m_sn, m_MocapGloveMode);
@@ -491,7 +491,7 @@ void h2Widget::initUI()
 	static_cast<h2FingerAdjustEnhancedWidget*>(WIG_fingerAdjustEnhanced_LH)->setIsLeftHand(true);
 	static_cast<h2FingerAdjustEnhancedWidget*>(WIG_fingerAdjustEnhanced_RH)->setIsRightHand(true);
 
-	// 三组模式控件互斥显示：默认（m_MocapGloveMode = h2GloveMode_Free）直接把自由模式那组显示出来。
+	// 三组模式控件互斥显示：默认（m_MocapGloveMode = MotionGloveMode_Free）直接把自由模式那组显示出来。
 	// 不能只写 setVisible(false)——软件刚打开时没有设备、readGloveConfigFileToUI() 的配置查询也会失败，
 	// 若此处全部隐藏就没有任何代码再把它们显示出来，界面会是一片空白，必须先点一次「自由模式」。
 	applyMocapModeWidgetVisibility(m_MocapGloveMode);
@@ -607,13 +607,13 @@ void h2Widget::readGloveConfigFileToUI(void)
 		//ui->CBX_gloveCapMode->setCurrentIndex(newX2Suit.GloveMocapMode);
 		switch (newX2Suit.GloveMocapMode)
 		{
-			case h2GloveMode_Free:
+			case MotionGloveMode_Free:
 				ui->RB_freeMode->setChecked(true);
 				break;
-			case h2GloveMode_YawLocked:
+			case MotionGloveMode_YawLocked:
 				ui->RB_lockMode->setChecked(true);
 				break;
-			case h2GloveMode_Enhanced:
+			case MotionGloveMode_Enhanced:
 				ui->RB_mixMode->setChecked(true);
 				break;
 			default:
@@ -1311,7 +1311,7 @@ void h2Widget::applyGloveConfigFromUI(MotionGloveConfigMgr& suit) const
 	// 而用户能编辑的只有可见的那一组。
 	switch (m_MocapGloveMode)
 	{
-		case h2GloveMode_YawLocked:
+		case MotionGloveMode_YawLocked:
 		{
 			h2FingerAdjustLockYawWidget* panels[] = {
 				static_cast<h2FingerAdjustLockYawWidget*>(WIG_fingerAdjustLockYaw_LH),
@@ -1326,7 +1326,7 @@ void h2Widget::applyGloveConfigFromUI(MotionGloveConfigMgr& suit) const
 			}
 			break;
 		}
-		case h2GloveMode_Enhanced:
+		case MotionGloveMode_Enhanced:
 		{
 			h2FingerAdjustEnhancedWidget* panels[] = {
 				static_cast<h2FingerAdjustEnhancedWidget*>(WIG_fingerAdjustEnhanced_LH),
@@ -1341,7 +1341,7 @@ void h2Widget::applyGloveConfigFromUI(MotionGloveConfigMgr& suit) const
 			}
 			break;
 		}
-		case h2GloveMode_Free:
+		case MotionGloveMode_Free:
 		default:
 		{
 			h2FingerAdjustFreeModeWidget* panels[] = {

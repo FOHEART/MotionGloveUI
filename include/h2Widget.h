@@ -213,7 +213,7 @@ public slots:
 
     /**
      * @brief 手套采集模式改变时保存到当前套装配置。
-     * @param[in] index 模式索引，直接转换为 h2GloveMode_TypeDef；越界值不校验。
+     * @param[in] index 模式索引，直接转换为 MotionGloveMode_TypeDef；越界值不校验。
      * @note 序列号为 0（未绑定设备）时直接返回，不写配置。
      */
     void onGloveCaptureModeChanged(int index);
@@ -306,8 +306,8 @@ private:
     std::string m_actorName;
     /** @brief 当前套装序列号；0 表示未绑定任何设备。 */
     unsigned int m_sn=0;
-    /** @brief 当前手套采集模式，与 SDK 的 h2GloveMode_TypeDef 取值一致；出厂为自由模式。 */
-    h2GloveMode_TypeDef m_MocapGloveMode = h2GloveMode_Free;
+    /** @brief 当前手套采集模式，与 SDK 的 MotionGloveMode_TypeDef 取值一致；出厂为自由模式。 */
+    MotionGloveMode_TypeDef m_MocapGloveMode = MotionGloveMode_Free;
 
     /**
      * @brief 上一次监控采样时是否有任一只手在线。
@@ -437,9 +437,9 @@ private:
      * 否则界面打开后是一片空白，必须先点一次「自由模式」才会出现内容。
      * 非法模式值等价于全部隐藏。
      *
-     * @param[in] mode 目标采集模式，取值同 h2GloveMode_TypeDef；越界时隐藏全部三组。
+     * @param[in] mode 目标采集模式，取值同 MotionGloveMode_TypeDef；越界时隐藏全部三组。
      */
-    void applyMocapModeWidgetVisibility(h2GloveMode_TypeDef mode);
+    void applyMocapModeWidgetVisibility(MotionGloveMode_TypeDef mode);
 
     /** @brief 刷新「骨骼连线」透明度数值文案（"65%" 之类）。 */
     void refreshBoneLineOpacityValueText();

@@ -6,7 +6,7 @@
  *
  * @details
  * 界面滑杆的取值是 0 到 200，其中 100 为中性（等价于「不做修正」）；
- * 而 H2Calibration_Config 里保存的是相对中性点的偏移量，范围 -100 到 100。
+ * 而 MotionGloveCalibration_Config 里保存的是相对中性点的偏移量，范围 -100 到 100。
  * 两套表示原先在 src/h2Widget_OKCali.cpp 中以 `val - 100` 与
  * `std::round(ratio + 100.0)` 的形式重复出现 6 次，换算方向一多就容易写反。
  * 本模块把它们收敛为唯一的换算入口。

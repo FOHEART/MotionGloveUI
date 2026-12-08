@@ -15,7 +15,7 @@
 #include "motionGloveSDK.h"
 #include "core/h2RatioConversion.h"
 
-#if H2_OKCALI_FUNC_EN
+#if MotionGlove_OKCALI_FUNC_EN
 
 void h2Widget::on_HS_thumbRatio_LH_Changed(int value)
 {
@@ -24,7 +24,7 @@ void h2Widget::on_HS_thumbRatio_LH_Changed(int value)
 	//m_pActorModel->setLeftHandRatio(0, percentVal);
 	ui.LBL_LH_ThumbRatio->setText(QString::number(val) + QObject::tr("%"));
 	{
-		H2Calibration_Config v;
+		MotionGloveCalibration_Config v;
 		H2_SDK_getOKCali(m_sn, &v);
 
 		v.lefthandThumbRatio = static_cast<float>(h2core::sliderValueToRatioOffset(val));
@@ -50,7 +50,7 @@ void h2Widget::on_HS_indexRatio_LH_Changed(int value)
 	//m_pActorModel->setLeftHandRatio(1, percentVal);
 	ui.LBL_LH_IndexRatio->setText(QString::number(val) + QObject::tr("%"));
 	{
-		H2Calibration_Config v;
+		MotionGloveCalibration_Config v;
 		H2_SDK_getOKCali(m_sn, &v);
 
 		v.lefthandIndexRatio = static_cast<float>(h2core::sliderValueToRatioOffset(val));
@@ -105,7 +105,7 @@ void h2Widget::on_HS_indexRatio_RH_Released()
 	}*/
 }
 #endif
-#if H2_OKCALI_FUNC_EN
+#if MotionGlove_OKCALI_FUNC_EN
 
 void h2Widget::on_PB_LH_okCali_clicked()
 {
@@ -144,7 +144,7 @@ void h2Widget::on_PB_LH_okCali_clicked()
 
 void h2Widget::on_PB_LH_okCaliReset_clicked()
 {
-	H2Calibration_Config v;
+	MotionGloveCalibration_Config v;
 	H2_SDK_getOKCali(m_sn, &v);
 
 	v.lefthandThumbRatio = 0;
@@ -183,11 +183,11 @@ void h2Widget::on_PB_LH_okCaliBoth_clicked()
 }
 
 #endif
-#if H2_OKCALI_FUNC_EN
+#if MotionGlove_OKCALI_FUNC_EN
 
 void h2Widget::on_m_lefthand_ok_caliTimer_timeout()
 {
-	H2Calibration_Config v;
+	MotionGloveCalibration_Config v;
 	H2_SDK_getOKCali(m_sn, &v);
 
 
@@ -231,10 +231,10 @@ void h2Widget::on_righthand_ok_caliResetTimer()
 }
 
 #endif
-#if H2_OKCALI_FUNC_EN
+#if MotionGlove_OKCALI_FUNC_EN
 void h2Widget::writeOKCaliConfigToFile(void)
 {
-	H2Calibration_Config v;
+	MotionGloveCalibration_Config v;
 	H2_SDK_getOKCali(m_sn, &v);
 
 	//写入配置
